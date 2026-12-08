@@ -123,11 +123,12 @@ def hand_surface():
 
 def flatten_abdomen(vertices):
     x, y, z = vertices.T
+    # Float32 rounding can move a clipped endpoint outside the spline domain.
     depth = PchipInterpolator(
         [-.09, -.03, .035, .09, .145, .217, .27, .317, .37, .41],
         [.090, .093, .103, .112, .117, .128, .141, .146, .15, .156],
         extrapolate=False,
-    )(np.clip(y, -.09, .41))
+    )(np.clip(y.astype(np.float64, copy=False), -.09, .41))
     front = np.maximum(z - depth, 0)
     torso = (1 - smooth((np.abs(x) - .125) / .08)) * smooth((y + .09) / .09) * smooth((.41 - y) / .065)
     # A smooth cap flattens the profile while leaving room for the bowel and
