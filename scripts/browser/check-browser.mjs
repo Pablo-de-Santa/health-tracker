@@ -147,10 +147,41 @@ try {
     await screenshot(`mobile-${width}-chapter`);
   }
   check(pageErrors.length === 0, 'No runtime or console errors: ' + JSON.stringify(pageErrors));
+  const compact = await browser.newPage({ viewport: { width: 320, height: 568 }, isMobile: true, hasTouch: true });
+  await compact.addInitScript(() => localStorage.setItem('atlas-language', 'fr'));
+  await compact.goto(origin);
+  await compact.locator('[data-ready="true"]').waitFor();
+  const resultPages = compact.locator('.rotation-dot');
+  for (let index = 0; index < await resultPages.count(); index++) {
+    if (index) await resultPages.nth(index).click();
+    await resultPages.nth(index).waitFor();
+    await compact.waitForFunction(index => document.querySelectorAll('.rotation-dot')[index]?.getAttribute('aria-current') === 'page'
+      && !document.querySelector('.organ-label.is-swapping'), index);
+    check(await compact.locator('.organ-label:not([hidden])').evaluateAll(labels => {
+      const boxes = labels.map(label => label.getBoundingClientRect());
+      const headline = document.querySelector('.overview-copy h1').getBoundingClientRect();
+      const carousel = document.querySelector('.test-rotation').getBoundingClientRect();
+      const zoom = document.querySelector('.zoom-controls').getBoundingClientRect();
+      return boxes.length === 6 && boxes.every((box, index) => box.top >= headline.bottom
+        && box.bottom <= (box.left < innerWidth / 2 ? carousel.top : zoom.top)
+        && boxes.slice(index + 1).every(other => box.right <= other.left || other.right <= box.left
+          || box.bottom + 7 <= other.top || other.bottom + 7 <= box.top));
+    }), `Wrapped labels clear the heading, carousel, and other labels on compact page ${index + 1}`);
+  }
+  await compact.close();
   const mobile = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   await mobile.goto(origin);
   await mobile.locator('[data-ready="true"]').waitFor();
   const cdp = await mobile.context().newCDPSession(mobile);
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: 195, y: 700 }] });
+  for (let offset = 9; offset <= 33; offset += 4) {
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: 195, y: 700 - offset }] });
+  }
+  await mobile.waitForFunction(() => scrollY > 3 && scrollY < 28);
+  await mobile.waitForTimeout(230);
+  check(await mobile.evaluate(() => scrollY > 3 && !document.documentElement.classList.contains('snap-enabled')), 'A pause with a finger down does not trigger section snapping');
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  await mobile.waitForFunction(() => scrollY === 0);
   await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: 195, y: 700 }] });
   for (let step = 1; step <= 10; step++) {
     await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: 195, y: 700 - step * 35 }] });

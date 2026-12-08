@@ -59,11 +59,7 @@ button { touch-action: manipulation; }
 button.uni-button[uniButton='custom'] { border: 1px solid var(--color-border-light); border-radius: 8px; }
 button[appPositionAwareHover], a[uniLink] { overflow: visible; border: 0 !important; text-decoration: none !important; }
 .position-aware-hover::after { opacity: .65; }
-html { scroll-snap-type: none; }
-html.snap-enabled { scroll-snap-type: y proximity; }
-.story-section { scroll-snap-align: none; scroll-snap-stop: normal; }
-.story-section.snap-near { scroll-snap-align: start; }
 .profile-form uni-input, .profile-form app-searchable-select { display: block; margin-top: 20px; }
 @media(prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
 
-html.cdk-global-scrollblock { scroll-behavior:auto !important; scroll-snap-type:none; }
+html.cdk-global-scrollblock { scroll-behavior:auto !important; }

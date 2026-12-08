@@ -19,7 +19,7 @@ type PartBounds = { center: [number, number, number]; min: number[]; max: number
 type AnatomyManifest = { parts: Record<string, PartBounds & { system: string; label?: string; detail?: boolean }> };
 const femaleReference = 'reference-female-';
 type Mesh = THREE.Mesh<THREE.BufferGeometry, THREE.MeshStandardMaterial>;
-type Label = { button: HTMLElement; dot: HTMLElement; connector: SVGPathElement; width: number };
+type Label = { button: HTMLElement; dot: HTMLElement; connector: SVGPathElement; width: number; height: number };
 const systemPart = Object.fromEntries(systems.map(system => [system.id, primaryPart(system.id)])) as Record<SystemId,string>;
 const heartExterior = ['heart', 'left-ventricle', 'right-ventricle', 'heart-septum'];
 const cameraKeys = ['x', 'y', 'z', 'tx', 'ty', 'tz'] as const;
@@ -41,7 +41,7 @@ const anchors: Partial<Record<SystemId, [number, number, number]>> = {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="anatomy-viewport" [class.has-error]="failed()" [class.scene-ready]="ready()" [class.rotation-locked]="rotationLocked()" [class.chapter-preview]="storyChapter() > 0 && !inspectionActive()" [attr.data-ready]="ready()" [attr.data-body]="renderedBody()" [attr.data-focused]="focused()" [attr.data-focused-part]="focusedPart()" [attr.data-rotation-locked]="rotationLocked()">
-      <canvas #canvas [attr.aria-label]="t('canvas')"></canvas>
+      <div class="anatomy-stage"><canvas #canvas [attr.aria-label]="t('canvas')"></canvas></div>
       <div #inspectionRegion class="inspection-region" aria-hidden="true"></div>
       <div #labels class="anatomy-labels" [class.is-loaded]="ready()">
         <svg class="connectors" [uniAdvancedMotion]="connectorMotion" aria-hidden="true">
@@ -163,9 +163,12 @@ export class AnatomyViewerComponent {
   private sectionTops: number[] = [];
   private storySections: HTMLElement[] = [];
   private layoutFrame = 0;
-  private snapTarget?: HTMLElement;
+  private viewportNeedsResize = false;
+  private readonly nativeScrollEnd = 'onscrollend' in document;
+  private touching = false;
   private snapTimer?: number;
   private labels: Label[] = [];
+  private overviewHeading?: { right: number; bottom: number };
   private labelsNeedMeasure = true;
   private labelsVisible = 1;
   private lastLabelsVisible = -1;
@@ -315,12 +318,24 @@ export class AnatomyViewerComponent {
       this.lighting.aim(0, 0, 0);
       this.applyBodyProfile();
       canvas.style.touchAction = 'pan-y';
-      this.observer = new ResizeObserver(this.resize); this.observer.observe(canvas); this.resize();
+      this.observer = new ResizeObserver(entries => {
+        // Reallocate the drawing buffer in the same tick that redraws it.
+        if (entries.some(entry => entry.target === canvas)) this.viewportNeedsResize = true;
+        this.labelsNeedMeasure = true;
+        this.dirty = true;
+      });
+      this.observer.observe(canvas);
+      this.resize();
       this.listen(window, 'scroll', this.onScroll, { passive: true });
-      this.listen(window, 'wheel', this.releaseSnap, { passive:true });
+      if (this.nativeScrollEnd) this.listen(document, 'scrollend', this.settleSection, { passive: true });
+      this.listen(window, 'wheel', this.cancelSnapTimer, { passive: true });
       this.listen(canvas, 'wheel', this.pinchZoom, { passive: false });
-      this.listen(window, 'touchstart', this.releaseSnap, { passive:true });
-      this.listen(window, 'keydown', event=>{if(['ArrowDown','ArrowUp','PageDown','PageUp','Home','End',' '].includes((event as KeyboardEvent).key))this.releaseSnap();});
+      this.listen(window, 'touchstart', this.touchStart, { passive: true });
+      this.listen(window, 'touchend', this.touchEnd, { passive: true });
+      this.listen(window, 'touchcancel', this.touchEnd, { passive: true });
+      this.listen(window, 'keydown', event => {
+        if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', ' '].includes((event as KeyboardEvent).key)) this.cancelSnapTimer();
+      });
       this.listen(document, 'visibilitychange', () => { this.dirty = true; });
       this.listen(canvas, 'pointerdown', this.pointerDown);
       this.listen(canvas, 'pointermove', this.pointerMove);
@@ -486,13 +501,15 @@ export class AnatomyViewerComponent {
   }
   private resize = (): void => {
     if (!this.renderer) return;
+    this.viewportNeedsResize = false;
     const bounds = this.canvasRef().nativeElement.getBoundingClientRect();
-    const ratio = Math.min(devicePixelRatio, bounds.width < 760 ? 1.25 : 1.5);
-    if (bounds.width !== this.width || bounds.height !== this.height || ratio !== this.renderer.getPixelRatio()) {
-      this.width = bounds.width; this.height = bounds.height;
-      this.renderer.setPixelRatio(ratio);
-      this.renderer.setSize(this.width, this.height, false);
+    const width = Math.max(1, Math.round(bounds.width)), height = Math.max(1, Math.round(bounds.height));
+    const ratio = Math.min(devicePixelRatio, width < 760 ? 1.25 : 1.5);
+    if (width !== this.width || height !== this.height || ratio !== this.renderer.getPixelRatio()
+      || this.renderer.domElement.width !== Math.floor(width * ratio) || this.renderer.domElement.height !== Math.floor(height * ratio)) {
+      this.renderer.setDrawingBufferSize(width, height, ratio);
     }
+    this.width = width; this.height = height;
     this.lighting?.resize(this.renderer.domElement.height);
     this.camera.aspect = this.width / Math.max(1, this.height); this.camera.updateProjectionMatrix();
     this.labelsNeedMeasure = true; this.cacheSections(); this.dirty = true;
@@ -509,7 +526,6 @@ export class AnatomyViewerComponent {
     root.style.setProperty('--preview-height', `${previewHeight}px`);
     root.style.setProperty('--preview-shape', String(this.rig.scale.x / this.rig.scale.y));
     root.style.setProperty('--chapter-stage', `${this.height * .39}px`);
-    if (this.ready() && this.storyActive) { this.displayedScroll = this.scrollTarget; Object.assign(this.view, cameraFromOrbit(sampleOrbit(this.stops, this.scrollTarget))); this.applyView(); }
     if (this.inspecting) this.focus(this.currentSystem, this.currentPart, !!this.bodyTween);
     this.applyZoom();
   };
@@ -572,14 +588,9 @@ export class AnatomyViewerComponent {
       this.resumeStory();
       this.zone.run(() => this.scrollStarted.emit());
     }
-    this.scrollTarget = scrollY; this.focusTween?.kill(); this.storyActive = true; this.dirty = true;
-    clearTimeout(this.snapTimer);
-    this.snapTimer=window.setTimeout(()=>{
-      const nearest=this.sectionTops.findIndex(top=>Math.abs(scrollY-top)<28);
-      const target=this.storySections[nearest];
-      if(target!==this.snapTarget){this.snapTarget?.classList.remove('snap-near');target?.classList.add('snap-near');this.snapTarget=target;}
-      document.documentElement.classList.toggle('snap-enabled',!!target&&Math.abs(scrollY-this.sectionTops[nearest])>=1);
-    },140);
+    this.scrollTarget = scrollY; this.focusTween?.kill(); this.focusTween = undefined;
+    this.storyActive = true; this.dirty = true;
+    this.scheduleSnapFallback();
     this.updateChapter();
   };
   private storySystem(chapter: number): SystemId | 'overview' {
@@ -603,7 +614,27 @@ export class AnatomyViewerComponent {
       if (system !== 'overview' && part) this.ensureSystem(system, part);
     }
   }
-  private releaseSnap = (): void => { clearTimeout(this.snapTimer);this.snapTarget?.classList.remove('snap-near');this.snapTarget=undefined;document.documentElement.classList.remove('snap-enabled'); };
+  private cancelSnapTimer = (): void => { clearTimeout(this.snapTimer); };
+  private touchStart = (): void => {
+    this.touching = true;
+    this.cancelSnapTimer();
+  };
+  private touchEnd = (event: Event): void => {
+    this.touching = (event as TouchEvent).touches.length > 0;
+    this.scheduleSnapFallback();
+  };
+  private scheduleSnapFallback(): void {
+    this.cancelSnapTimer();
+    if (!this.nativeScrollEnd && !this.touching) this.snapTimer = window.setTimeout(this.settleSection, 180);
+  }
+  private settleSection = (): void => {
+    if (this.touching || this.suspended() || !this.storyActive || performance.now() < this.ignoreScrollUntil) return;
+    const offset = scrollY;
+    const target = this.sectionTops.find(top => Math.abs(offset - top) < 28);
+    if (target !== undefined && Math.abs(target - offset) >= 1) {
+      window.scrollTo({ top: target, behavior: this.reduced ? 'instant' : 'smooth' });
+    }
+  };
   freezeScroll(milliseconds=180): void { this.ignoreScrollUntil=performance.now()+milliseconds; }
   private connectorVisibility(visible: boolean, slots?: readonly number[]): void {
     this.labelsRef().nativeElement.querySelector('.connectors')?.dispatchEvent(new CustomEvent('atlas-connector-visibility', { detail: { visible, slots } }));
@@ -889,6 +920,7 @@ export class AnatomyViewerComponent {
   }
   private tick = (_time: number, delta: number): void => {
     if (this.disposed || this.suspended() || document.hidden || !this.renderer) return;
+    if (this.viewportNeedsResize) this.resize();
     if (this.storyActive && this.stops.length) {
       const previous = this.displayedScroll;
       this.displayedScroll = advanceScroll(previous, this.scrollTarget, delta, this.reduced);
@@ -914,10 +946,26 @@ export class AnatomyViewerComponent {
       dot: root.querySelector<HTMLElement>(`[data-dot-slot="${slot}"]`)!,
       connector: root.querySelector<SVGPathElement>(`[data-connector-slot="${slot}"]`)!,
       width: 0,
+      height: 0,
     }));
+    for (const label of this.labels) this.observer?.observe(label.button);
+    const heading = document.querySelector('#overview .overview-copy h1');
+    if (heading) this.observer?.observe(heading);
   }
   private measureLabels(): void {
-    for (const label of this.labels) label.width = parseFloat(getComputedStyle(label.button).width);
+    for (const label of this.labels) {
+      const bounds = label.button.getBoundingClientRect();
+      if (bounds.width) { label.width = bounds.width; label.height = bounds.height; }
+    }
+    const copy = document.querySelector('#overview .overview-copy');
+    const heading = copy?.querySelector('h1');
+    if (copy && heading) {
+      const canvas = this.canvasRef().nativeElement.getBoundingClientRect();
+      this.overviewHeading = {
+        right: copy.getBoundingClientRect().right - canvas.left,
+        bottom: heading.getBoundingClientRect().bottom + scrollY - canvas.top,
+      };
+    }
     this.labelsNeedMeasure = false;
   }
   private updateLabels(force = false): void {
@@ -930,6 +978,7 @@ export class AnatomyViewerComponent {
       const label = this.labels[route.slot];
       label.button.style.transform = `translate(${route.x}px,${route.y}px)`;
       label.dot.style.transform = `translate(${route.dotX}px,${route.dotY}px)`;
+      label.dot.style.visibility = route.showDot ? '' : 'hidden';
       if (route.path) label.connector.setAttribute('d', route.path);
       else label.connector.removeAttribute('d');
     }
@@ -946,8 +995,8 @@ export class AnatomyViewerComponent {
       if (!anchor) continue;
       this.projected.fromArray(anchor).applyMatrix4(this.rig.matrixWorld).project(this.camera);
       const x = (this.projected.x + 1) * this.width / 2, y = (1 - this.projected.y) * this.height / 2;
-      anchorsOnScreen.push({ slot, x, y, width: label.width });
+      anchorsOnScreen.push({ slot, x, y, width: label.width, height: label.height });
     }
-    return routeTestConnectors(anchorsOnScreen, this.width, this.height);
+    return routeTestConnectors(anchorsOnScreen, this.width, this.height, this.overviewHeading);
   }
 }

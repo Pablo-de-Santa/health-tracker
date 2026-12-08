@@ -21,7 +21,7 @@ test('the six overview positions prioritize purchases and rotate the remaining s
 
 test('connectors preserve their vertical order on each side, including tied anchors', () => {
   const anchors = [[821, 640], [910, 241], [804, 340], [948, 340], [820, 340], [932, 230]]
-    .map(([x, y], slot) => ({ slot, x, y, width: 158 }));
+    .map(([x, y], slot) => ({ slot, x, y, width: 158, height: 110 }));
   const routes = routeTestConnectors(anchors, 1440, 920);
   assert.equal(routes.filter(route => route.path).length, 6);
   const left = routes.slice(0, 3), right = routes.slice(3);
@@ -31,6 +31,23 @@ test('connectors preserve their vertical order on each side, including tied anch
     assert.equal(new Set(side.map(route => route.dotY)).size, side.length);
     assert.ok(side.every((route, index) => !index || route.y > side[index - 1].y));
   }
+});
+
+test('wrapped mobile labels clear the headline, each other and the carousel', () => {
+  const anchors = [[139, 185, 80], [142, 246, 94], [145, 318, 78], [177, 191, 96], [181, 253, 76], [182, 320, 80]]
+    .map(([x, y, height], slot) => ({ slot, x, y, width: 94, height }));
+  const routes = routeTestConnectors(anchors, 320, 504, { right: 299, bottom: 137 });
+  for (const side of [routes.slice(0, 3), routes.slice(3)]) {
+    for (const [index, route] of side.entries()) {
+      const bottom = route.y + anchors[route.slot].height;
+      assert.ok(route.y >= 147);
+      assert.ok(bottom <= 447);
+      assert.ok(!side[index + 1] || side[index + 1].y - bottom >= 12);
+    }
+  }
+  const zoomed = routeTestConnectors([{ ...anchors[0], x: 20 }, ...anchors.slice(1)], 320, 504);
+  assert.equal(zoomed.find(route => route.slot === 0)?.path, '', 'a zoomed anchor in the text column does not draw a pipe');
+  assert.equal(zoomed.find(route => route.slot === 0)?.showDot, false);
 });
 import { anatomySystems, biomarkers, resultsFor, statusFor, resultPosition, referencePositions, trendGeometry, formatValue } from '../../src/app/results/health-data.ts';
 

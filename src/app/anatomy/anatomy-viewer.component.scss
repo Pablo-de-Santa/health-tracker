@@ -3,21 +3,22 @@
 @media(max-width:759px) {
   .inspection-region { inset: 8px 12px calc(51svh + 12px); }
 }
-.anatomy-viewport, canvas, .anatomy-labels, .connectors { position: absolute; inset: 0; width: 100%; height: 100%; }
+.anatomy-viewport, .anatomy-stage, canvas, .anatomy-labels, .connectors { position: absolute; inset: 0; width: 100%; height: 100%; }
 canvas { display: block; outline-offset: -5px; touch-action: pan-y; cursor: grab; }
 canvas { opacity: 0; transition: opacity 0.45s ease; }
 .scene-ready canvas { opacity: 1; }
 .scene-ready canvas.switching-body { transition: none; }
 canvas:active { cursor: grabbing; }
 .rotation-locked canvas, .rotation-locked canvas:active { cursor: default; }
-.anatomy-labels { pointer-events: none; opacity: 0; transition: opacity 0.5s; }
+.anatomy-labels { pointer-events: none; opacity: 0; }
 .anatomy-labels.is-loaded { opacity: 1; }
 .connectors path { stroke: rgba(176,185,214,0.3); stroke-width: 0.8; fill: none; }
 .organ-label, .anchor-dot { transition: opacity 0.18s ease; }
 .is-rotating .organ-label, .is-rotating .anchor-dot { opacity: 0 !important; pointer-events: none; }
 .anchor-dot { position: absolute; top: -3px; left: -3px; width: 6px; height: 6px; border-radius: 50%; background: var(--organ-color); box-shadow: 0 0 12px var(--organ-color); }
 .anchor-dot::after { content: ''; position: absolute; inset: -5px; border: 1px solid color-mix(in srgb,var(--organ-color) 30%,transparent); border-radius: 50%; }
-.organ-label { position: absolute; top: 0; left: 0; text-align: left; padding: 6px 0 8px; background: transparent; border: 0; width: clamp(108px,11vw,160px); pointer-events: auto; color: #edf0f8; cursor: pointer; }
+.organ-label { position: absolute; top: 0; left: 0; text-align: left; padding: 6px 0 8px; background: transparent; border: 0; width: clamp(108px,11vw,160px); pointer-events: auto; color: #edf0f8; cursor: pointer; overflow-wrap: anywhere; }
+.organ-label.position-aware-hover::after { bottom: 2px; height: 1px; pointer-events: none; }
 .organ-label[hidden], .anchor-dot[hidden] { display:none; }
 .available-label::after { visibility:hidden; }
 .available-label:hover::after, .available-label:focus-visible::after { visibility:visible; transform:scaleX(1); }
@@ -48,7 +49,7 @@ canvas:active { cursor: grabbing; }
   transition:opacity .24s ease, transform .28s ease;
 }
 .scroll-hint { font-size:.75rem; color:#929bb0; white-space:nowrap; }
-.organ-label::before { content: ''; position: absolute; inset: -9px -16px; border-radius: 12px; background: linear-gradient(110deg,rgba(15,19,29,0.82),rgba(15,19,29,0)); opacity: 0; transition: opacity 0.25s; z-index: -1; }
+.organ-label::before { content: ''; position: absolute; inset: -3px -6px; border-radius: 12px; background: linear-gradient(110deg,rgba(15,19,29,0.82),rgba(15,19,29,0)); opacity: 0; transition: opacity 0.25s; z-index: -1; pointer-events: none; }
 .organ-label:hover::before, .organ-label:focus-visible::before { opacity: 1; }
 .organ-label:hover .label-title { color: var(--organ-color); }
 .label-eyebrow { display: block; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--organ-color); margin-bottom: 9px; }
@@ -69,13 +70,19 @@ canvas:active { cursor: grabbing; }
 .scene-error { max-width: 270px; text-align: center; }
 .scene-error button { border: 1px solid #4f5264; padding: 10px 16px; border-radius: 20px; background: transparent; color: #eceaf8; }
 @media(max-width: 759px) {
+  :host { --scene-height: calc(100svh - var(--header-height, 80px)); bottom: auto; height: var(--scene-height); }
+  .anatomy-stage { overflow: clip; }
+  .anatomy-stage canvas { height: var(--scene-height); }
+  .chapter-preview .anatomy-stage { height: calc(var(--chapter-stage, 38svh) + 9px); }
+  .chapter-preview .anatomy-stage::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(#080a0f, transparent) top, linear-gradient(transparent, #080a0f) bottom;
+    background-size: 100% 26px, 100% 33px; background-repeat: no-repeat;
+  }
   .organ-label { width: min(26vw,104px); text-shadow: 0 1px 3px #080a0f, 0 0 8px #080a0f; }
   .test-rotation { left:16px; bottom:18px; transform:none; }
   .zoom-controls { top:auto; bottom:18px; right:16px; }
   .zoom-controls.inspection-zoom { top:12px; bottom:auto; right:12px; }
-  .chapter-preview canvas {
-    mask-image: linear-gradient(transparent, #000 26px, #000 calc(var(--chapter-stage, 38svh) - 24px), transparent calc(var(--chapter-stage, 38svh) + 9px));
-  }
   .label-eyebrow { font-size: 0.72rem; letter-spacing: 0.01em; margin-bottom: 6px; }
   .label-title { font-size: 0.8125rem; }
   .label-value { font-size: 1.5rem; }
@@ -102,3 +109,21 @@ canvas:active { cursor: grabbing; }
 .label-status { display:flex; align-items:center; gap:6px; margin-top:8px; font-size:.72rem; color:#9ebfb4; }
 .label-status i { display:block; width:4px; height:4px; border-radius:50%; background:currentColor; }
 .label-status.flagged { color:#d8af8d; }
+@media (max-height: 740px) {
+  .organ-label { padding-block: 4px 7px; }
+  .label-eyebrow { font-size: .64rem; letter-spacing: .015em; margin-bottom: 4px; line-height: 1.16; }
+  .label-title { font-size: .75rem; margin-bottom: 3px; line-height: 1.16; }
+  .label-value { display: block; font-size: 1.3rem; line-height: 1.1; }
+  .label-value small { font-size: .64rem; margin-left: 2px; }
+  .label-status { font-size: .65rem; margin-top: 4px; line-height: 1.16; }
+}
+@media (max-width: 759px) and (max-height: 740px) {
+  .organ-label { width: min(30vw, 112px); }
+}
+@media (max-width: 759px) and (max-height: 640px) {
+  .organ-label { padding-block: 3px 6px; }
+  .label-eyebrow { font-size: .60rem; margin-bottom: 2px; line-height: 1.12; }
+  .label-title { font-size: .71rem; margin-bottom: 2px; line-height: 1.12; }
+  .label-value { font-size: 1.2rem; line-height: 1.06; }
+  .label-status { font-size: .625rem; margin-top: 3px; line-height: 1.1; }
+}
