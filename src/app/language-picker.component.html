@@ -1,0 +1,27 @@
+<uni-immersive-picker #picker class="language-space" [menuLabel]="t('language.globe.menu')" [menuTitle]="t('regional.title')" [closeLabel]="t('menu.close')" [closeMenuLabel]="t('menu.close')" [menuOpen]="menuOpen()" (menuOpenChange)="menuOpen.set($event)" (menuReady)="focusLanguage()" (closed)="close()" [actions]="actions">
+  <div picker-scene class="language-scene">
+    <uni-ambient-space [enabled]="motionAllowed()" [paused]="scenePaused() || picker.sceneCovered()" />
+    <uni-country-globe class="earth-cosmos" [countries]="countries()" [focusCountry]="globeFocus()" [selectedCountry]="countryFilter()" [assets]="assets" [labels]="labels()" [fillAvailable]="true" [immersive]="true" [suspended]="picker.sceneCovered()" [paused]="scenePaused()" (pausedChange)="scenePaused.set($event)" [promptActive]="false" (countrySelected)="chooseCountry($event)" />
+    <uni-selection-prompt class="earth-zoom-hint" [active]="zoomHintVisible()" [reserveSpace]="false" [label]="t('language.globe.zoomHint')" [animated]="motionAllowed()" />
+  </div>
+  <header picker-instructions class="language-introduction uni-immersive-language-search">
+    <h1 class="language-search-heading">{{ t('language.globe.selectCountry') }}</h1>
+    <app-searchable-select class="global-language-search" [ariaLabel]="t('language.globe.search')" [placeholder]="t('language.globe.searchExample')" [placeholderExamples]="examples()" [placeholderAnimated]="motionAllowed() && !scenePaused() && !picker.sceneCovered()" [showSelectedValue]="false" panelClass="uni-language-picker-options" [noResultsText]="t('language.globe.noMatches')" [options]="searchOptions()" [value]="regional.locale()" (valueSelected)="select($event)" />
+  </header>
+  <div picker-menu class="preferences-body" [uniPageTransition]="language()">
+    <app-searchable-select [label]="t('language.globe.search')" [ariaLabel]="t('language.globe.search')" [placeholder]="t('language.globe.searchExample')" [placeholderExamples]="examples()" [placeholderAnimated]="false" [showSelectedValue]="false" panelClass="uni-language-picker-options" [noResultsText]="t('language.globe.noMatches')" [options]="searchOptions()" [value]="regional.locale()" (valueSelected)="select($event)" />
+    @if (countryFilter() && countryLanguages().length > 1) {
+      <section class="dialect-choice"><h2>{{ countryName() }}</h2><uni-selection-prompt [active]="languagePending()" [reserveSpace]="false" [label]="t('language.globe.pickLanguage')" [animated]="motionAllowed()" /><app-searchable-select #languageSelect panelClass="uni-language-picker-options" [label]="t('language.globe.language')" [ariaLabel]="t('language.globe.language')" [options]="countryLanguages()" [value]="proposedLanguage()" (valueSelected)="select($event)" /></section>
+    }
+    <h2 class="language-heading">{{ t('language.globe.allLanguages') }}</h2>
+    <div class="language-grid" role="group" [attr.aria-label]="t('language.switch')">
+      @for (language of choices; track language.id) { <uni-flag-choice [label]="language.name" [locale]="language.id" [flagSrc]="assets.flags + language.region.toLowerCase() + '.svg'" [selected]="regional.locale() === language.id" (activated)="select(language.id)" /> }
+    </div>
+    <uni-expandable-panel panelId="regional-formats" [expanded]="true" [expandLabel]="t('regional.expand')" [collapseLabel]="t('regional.collapse')">
+      <span panel-summary>{{ t('regional.formats') }}</span>
+      <div class="regional-controls"><app-searchable-select [label]="t('regional.region')" [ariaLabel]="t('regional.region')" [options]="regions()" [value]="regional.preferences().region" panelClass="uni-language-picker-options" (valueSelected)="setRegion($event)" /><app-searchable-select [label]="t('regional.timeZone')" [ariaLabel]="t('regional.timeZone')" [options]="timeZones()" [value]="regional.preferences().timeZone" panelClass="uni-language-picker-options" (valueSelected)="setZone($event)" /><app-searchable-select [label]="t('regional.hours')" [ariaLabel]="t('regional.hours')" [options]="hourCycles()" [value]="regional.preferences().hourCycle" [searchable]="false" panelClass="uni-language-picker-options" (valueSelected)="setHours($event)" /></div>
+      <div class="format-preview"><span>{{ t('regional.preview') }}</span><bdi>{{ sample() }}</bdi><bdi>{{ regional.formatNumber(1234567.89) }}</bdi></div>
+    </uni-expandable-panel>
+  </div>
+</uni-immersive-picker>
+<ng-template #actions><uni-checkbox [checked]="!scenePaused()" [disabled]="!motionAllowed()" (checkedChange)="scenePaused.set(!$event)">{{ t('language.globe.animateSpace') }}</uni-checkbox><button uniButton="primary" (click)="close()">{{ t('regional.done') }}</button></ng-template>

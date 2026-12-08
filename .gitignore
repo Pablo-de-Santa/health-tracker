@@ -1,0 +1,8 @@
+/node_modules/
+/.angular/
+/.cache/
+/dist/
+/out-tsc/
+/artifacts/
+/.npm-cache/
+*.log

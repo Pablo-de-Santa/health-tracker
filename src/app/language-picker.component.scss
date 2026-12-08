@@ -1,0 +1,14 @@
+:host { display: block; height: 100dvh; width: 100vw; min-width: 0; }
+.language-space { --immersive-menu-width: min(27rem,100vw); --immersive-toolbar-background: #101423; --immersive-toolbar-color: #eeeaff; --immersive-toolbar-border: #9380b6; --immersive-attention-label: #ded1ff; --immersive-attention-ring: #cdb5ff; --immersive-attention-glow: #b69ce8; }
+.language-scene { position: absolute; inset: 0; }
+.earth-cosmos { position: absolute; inset: 0; --color-text: #f2f0ff; --color-text-pale: #b9bdd3; --color-accent: #cbb9ee; --color-surface: #0b1020; --color-border-light: #45445f; }
+.language-introduction { display: grid; gap: var(--space-1); }
+.language-search-heading { margin: 0; font-size: var(--font-size-base); font-weight: 500; overflow-wrap: anywhere; min-height: var(--action-button-min-height); display: grid; place-items: center; }
+.earth-zoom-hint { position: absolute; z-index: 2; inset-inline: var(--space-2); bottom: var(--space-2); pointer-events: none; }
+.preferences-body { display: grid; gap: var(--space-2); min-width: 0; }
+.dialect-choice { display: grid; gap: var(--space-1); }
+.language-heading, h2 { margin: 0; font-size: var(--font-size-base); }
+.language-grid, .language-options, .regional-controls { display: grid; grid-template-columns: minmax(0,1fr); gap: var(--space-1); }
+.format-preview { display: grid; gap: var(--space-1); padding: var(--space-1); border-radius: var(--radius-1); background: var(--color-surface-alt); overflow-wrap: anywhere; }
+.format-preview span { color: var(--color-text-pale); font-size: var(--font-size-xs); }
+@media(max-width:60rem) { .language-search-heading { min-height: 0; } }

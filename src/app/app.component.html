@@ -1,0 +1,219 @@
+<div class="cosmos" aria-hidden="true">
+  <div class="nebula"></div>
+  @for (section of sections(); track section.id) {
+    <div class="organ-atmosphere" [class.active]="!selectedSystem() && activeChapter() === $index + 1"
+      [attr.data-system]="section.id" [style.--system-color]="section.system.color"></div>
+  }
+  <div class="starfield"></div><div class="orbital"></div>
+</div>
+
+<app-anatomy-viewer [language]="language()" [tests]="overviewTests()" [chapterSystems]="chapterSystems()" [chapterParts]="chapterParts()"
+  [bodyType]="anatomyBody()" [heightCm]="profile().heightCm" [weightKg]="profile().weightKg" [suspended]="overlay() !== null"
+  (organSelected)="openAtlasSystem($event)" (structureSelected)="selectStructure($event)" (chapterChanged)="onChapter($event)" (scrollStarted)="selectedSystem.set(null)" />
+
+<a uniLink class="skip-link" [attr.href]="'#' + firstResult()">{{ t('allResults') }}</a>
+
+<header class="site-header">
+  <div class="header-left">
+    <button class="brand" (click)="reset()" aria-label="Bio Stream — overview">
+      <svg class="brand-mark" viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M4 20h8l5-13 7 23 5-13h4" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/><path d="M7 12h4M25 7h3M7 28h7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity=".4"/></svg>
+      <span>Bio Stream<span class="brand-period">.</span></span>
+      <span class="brand-divider"></span><span class="brand-product">{{ t('atlas') }}</span>
+    </button>
+    <a uniButton="custom" class="reader-link" href="https://tech.dev.bio-stream.ca/" target="_blank" rel="noopener noreferrer" [attr.aria-label]="t('readerDemoLink')">
+      <app-icon name="activity"/><span class="reader-label">{{ t('readerDemo') }}</span>
+    </a>
+  </div>
+  <nav class="header-actions" [attr.aria-label]="t('account')">
+    <button uniButton="custom" class="history-button" (click)="open('history')" [attr.aria-label]="t('history')"><app-icon name="history"/><span>{{ shortDate(dateIndex()) }}</span></button>
+    <button uniButton="custom" class="anatomy-button icon-button" (click)="open('anatomy')" [attr.aria-label]="t('anatomy')"><app-icon name="layers"/></button><span class="header-divider"></span>
+    <button uniButton="custom" class="language-button" (click)="open('language')" [attr.aria-label]="t('languages')"><app-icon name="globe"/><span>{{ language().toUpperCase() }}</span></button>
+    <button uniButton="custom" class="plan-button icon-button" (click)="open('plan')" [attr.aria-label]="t('plan')"><app-icon name="bag"/>@if (plan().length) { <span class="plan-count">{{ plan().length }}</span> }</button>
+    <button uniButton="custom" class="avatar" (click)="open('profile')" [attr.aria-label]="t('profile')"><app-icon name="person"/></button>
+  </nav>
+</header>
+
+<main class="scroll-story" [class.inspecting]="selectedSystem() !== null">
+  <section id="overview" class="overview story-section" [class.inspector-open]="selectedSystem()">
+    <div class="overview-copy">
+      <div class="profile-caption"><span class="mini-line"></span>{{ t('demo') }} <span class="caption-name">{{ profile().name }}{{ profile().age ? ', ' + profile().age : '' }}</span></div>
+      <h1>{{ t('perspective') }}<br><span>{{ t('perspective2') }}</span></h1>
+      <p class="hero-description">{{ t('intro') }}</p>
+      <button appPositionAwareHover class="explore-link" (click)="scrollTo(firstResult())"><span class="explore-orb"><app-icon name="down"/></span>{{ t(sections().length ? 'explore' : 'discover') }}</button>
+      @if (sections().length) {
+        <div class="check-in"><span>{{ t('latest') }}</span><strong>{{ date() }} · {{ sections().length }} {{ t(sections().length === 1 ? 'completedTest' : 'completedTests') }}</strong></div>
+      }
+    </div>
+  </section>
+
+  @for (section of sections(); track section.test.id) {
+    @let result = (section.id === 'cardio' ? cardioResult() : undefined) ?? section.marker;
+    @let selectedStructure = chapterParts()[section.id] ?? '';
+    <section [id]="section.id" class="result-chapter story-section" [attr.data-system]="section.id" [style.--system-color]="section.system.color">
+      <article class="chapter-copy">
+        <div class="chapter-reading">
+          <div class="chapter-eyebrow"><span class="chapter-mark"></span>{{ section.system.label[language()] }}</div>
+          <h2>{{ section.copy ? t(section.copy[0]) : section.system.organ[language()] }}</h2>
+          @if (section.copy) { <p class="chapter-intro">{{ t(section.copy[1]) }}</p> }
+          <div class="primary-result" [uniPageTransition]="result.id + dateIndex() + language()">
+            <span class="result-name">{{ metricName(result) }}</span>
+            <div class="result-reading"><span>{{ value(result) }}</span><small>{{ result.unit }}</small><span class="result-status" [class.flagged]="statusId(result) !== 'within'"><span></span>{{ status(result) }}</span></div>
+            <div class="range-gauge" role="img" [attr.aria-label]="metricName(result) + ' ' + value(result) + ' ' + result.unit + ', ' + t('reference') + ' ' + result.reference.label">
+              <div class="range-track"><span class="range-normal" [style.left.%]="reference(result).start" [style.right.%]="100 - reference(result).end"></span><span class="range-needle" [style.left.%]="position(result)"></span></div>
+              <div class="range-label"><span>{{ t('reference') }}</span><span>{{ result.reference.label }} {{ result.unit }}</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="chapter-details">
+          @if (section.id === 'cardio') {
+            <div class="lipid-breakdown">
+              @for (metric of results('cardio'); track metric.id) {
+                <button appPositionAwareHover (click)="cardioMetric.set(metric.id)" [attr.aria-pressed]="result.id === metric.id" [class.flagged]="statusId(metric) !== 'within'">
+                  <span>{{ metricName(metric) }}</span><strong>{{ value(metric) }}<small>{{ metric.unit }}</small></strong><span class="reading-indicator" [attr.aria-label]="status(metric)"></span>
+                </button>
+              }
+            </div>
+          } @else if (dateIndex() === 0) {
+            <div class="trend-summary"><span>{{ t('previous') }}<small>{{ shortDate(1) }}</small></span><strong>{{ value(result, true) }} <small>{{ result.unit }}</small></strong><svg viewBox="0 0 150 40" aria-hidden="true"><path [attr.d]="trend(result).path"/><circle cx="5" [attr.cy]="trend(result).start" r="3"/><circle cx="145" [attr.cy]="trend(result).end" r="3"/></svg><span>{{ t('latestResult') }}<small>{{ shortDate(dateIndex()) }}</small></span></div>
+          }
+          @if (section.copy) { <p class="chapter-body">{{ t(section.copy[2]) }}</p> }
+          <p class="range-note">{{ t('rangeNote') }}</p>
+        </div>
+      </article>
+      <aside class="chapter-controls" [attr.aria-label]="section.system.organ[language()]">
+        <h3>{{ t('selectPart') }}</h3>
+        <div class="chapter-parts" role="group" [attr.aria-label]="t('selectPart')">
+          <button uniButton="custom" type="button" (click)="selectChapterPart(section.id, '')" [attr.aria-pressed]="!selectedStructure">{{ t('systemView') }}</button>
+          @for (part of section.parts; track part.id) {
+            <button uniButton="custom" type="button" [attr.data-chapter-part]="part.id"
+              (click)="selectChapterPart(section.id, part.id)" [attr.aria-pressed]="selectedStructure === part.id">{{ part.label[language()] }}</button>
+          }
+        </div>
+        @if (section.id === 'skeletal' || section.id === 'muscular') {
+          <app-searchable-select class="chapter-structure-search" [label]="t('findStructure')" [ariaLabel]="t('findStructure')"
+            [options]="structureOptions(section.id)" [value]="selectedStructure" (valueSelected)="selectChapterPart(section.id, $event)" />
+        }
+        <div class="chapter-plan">
+          <span>{{ section.test.title[language()] }}</span>
+          <button uniButton="custom" type="button" [attr.aria-pressed]="plan().includes(section.test.id)" (click)="toggleTest(section.test.id)">
+            <app-icon [name]="plan().includes(section.test.id) ? 'check' : 'plus'"/>
+            {{ plan().includes(section.test.id) ? t('added') : t('add') }}
+          </button>
+        </div>
+      </aside>
+    </section>
+  }
+
+  <section id="discover" class="discover story-section">
+    <article class="discover-copy">
+      <span class="eyebrow">{{ t('planned') }} / {{ t('discover') }}</span>
+      <h2>{{ t('further') }}</h2>
+      <p>{{ t('furtherBody') }}</p>
+      <div class="discovery-options">
+        @for (test of catalog.slice(0, 2); track test.id) {
+          <button uniButton="custom" (click)="selectSystem(test.system)"><span class="test-orb"><app-icon name="plus"/></span><span>{{ test.title[language()] }}<small>{{ systemList[test.system === 'neural' ? 3 : 4].label[language()] }}</small></span><app-icon name="chevron"/></button>
+        }
+      </div>
+    </article>
+    <footer class="site-footer"><span>© {{ 2026 }} Bio Stream</span><button appPositionAwareHover (click)="open('credits')">{{ t('credits') }}<app-icon name="info"/></button></footer>
+  </section>
+</main>
+
+<nav class="chapter-navigation" [attr.aria-label]="t('page')" [class.covered]="selectedSystem() !== null">
+  @for (item of ['overview', ...chapterSystems(), 'discover']; track item) {
+    <button class="chapter-dot" [class.active]="activeChapter() === $index" [attr.aria-label]="item === 'overview' ? t('overview') : item === 'discover' ? t('discover') : sections()[$index - 1].test.title[language()]" [attr.aria-current]="activeChapter() === $index ? 'step' : null" (click)="scrollTo(item)"><span></span></button>
+  }
+</nav>
+
+<uni-content-transition class="inspector-host" [value]="inspectorView()" [content]="inspectorTemplate" />
+<ng-template #inspectorTemplate let-view>
+  @if (view.system; as system) {
+    <aside class="organ-inspector" role="region" [attr.aria-label]="system.label[language()]" [style.--system-color]="system.color">
+      <button uniButton="custom" class="close-inspector icon-button" (click)="closeInspector()" [attr.aria-label]="t('close')"><app-icon name="close"/></button>
+      <span class="eyebrow">{{ t('anatomical') }}</span><h2>{{ system.organ[language()] }}</h2><span class="inspector-system">{{ system.label[language()] }}</span>
+      @if (view.metric; as metric) {
+        <div class="inspector-reading"><span>{{ metricName(metric) }}</span><strong>{{ measurement(metric, view.date) }}<small>{{ metric.unit }}</small></strong><span class="result-status" [class.flagged]="assessmentId(metric, view.date) !== 'within'"><span></span>{{ assessment(metric, view.date) }}</span></div>
+        @if (view.results.length > 1) { <div class="metric-options" [attr.aria-label]="t('results')">
+          @for (result of view.results; track result.id) { <button appPositionAwareHover [class.active]="metric.id === result.id" (click)="selectedMetric.set(result.id)">{{ metricName(result) }}</button> }
+        </div> }
+      } @else { <p class="inspector-description">{{ testState(system.id) }}</p> }
+      <uni-content-transition [value]="system.id" [content]="partContent" [skeleton]="partSkeleton" [loading]="viewer().extensionLoading()" />
+      <ng-template #partSkeleton><div class="structure-loading" role="status" [attr.aria-label]="t('loading')"><div appSkeleton></div><div appSkeleton></div><div appSkeleton></div></div></ng-template>
+      <ng-template #partContent>
+        <div class="part-picker"><span>{{ t('selectPart') }}</span><div>
+          <button uniButton="custom" [attr.aria-pressed]="view.part === ''" (click)="focusPart('')">{{ t('wholeSystem') }}</button>
+          @for (part of anatomyParts(system.id); track part.id) { <button uniButton="custom" [attr.aria-pressed]="view.part === part.id" (click)="focusPart(part.id)">{{ part.label }}</button> }
+        </div></div>
+        @if (viewer().structureOptions(system.id).length > anatomyParts(system.id).length) {
+          <app-searchable-select class="structure-search" [label]="t('findStructure')" [ariaLabel]="t('findStructure')" [options]="structureOptions(system.id)" [value]="view.part" (valueSelected)="focusPart($event)" />
+        }
+      </ng-template>
+      @if (view.metric) { <button uniButton="custom" class="solid-button" (click)="scrollTo(system.id)">{{ t('existing') }}<app-icon name="down"/></button> }
+      @for (test of view.tests; track test.id) {
+        <div class="suggested-test"><h3>{{ test.title[language()] }}</h3><p>{{ test.detail[language()] }}</p>
+          @if (profile().tests === 'purchases' && !purchases().includes(test.id)) {
+            <button uniButton="custom" class="solid-button purchase-test" (click)="purchaseTest(test.id)"><app-icon name="bag"/>{{ t('purchase') }}</button>
+          }
+          @if (profile().tests === 'alex' || !purchases().includes(test.id)) {
+            <button uniButton="custom" class="outline-button" (click)="toggleTest(test.id)" [attr.aria-pressed]="plan().includes(test.id)"><app-icon [name]="plan().includes(test.id) ? 'check' : 'plus'"/>{{ plan().includes(test.id) ? t('added') : t('add') }}</button>
+          }
+        </div>
+      }
+    </aside>
+  }
+</ng-template>
+
+<ng-template #dialog>
+<div class="atlas-dialog" [uniPageTransition]="overlay()" [attr.aria-label]="t(overlay() === 'credits' ? 'credits' : overlay() === 'history' ? 'history' : overlay() === 'plan' ? 'plan' : 'profile')">
+  <button uniButton="custom" class="dialog-close icon-button" (click)="close()" [attr.aria-label]="t('close')"><app-icon name="close"/></button>
+  @switch (overlay()) {
+    @case ('anatomy') {
+      <div class="dialog-content anatomy-catalog"><span class="eyebrow">{{ t('anatomy') }}</span><h2>{{ t('bodySystems') }}</h2><p>{{ t('bodySystemsIntro') }}</p><div class="anatomy-system-grid">
+        @for (system of anatomySystems; track system.id) {
+          <button uniButton="custom" [attr.data-system-choice]="system.id" (click)="chooseAnatomy(system.id)" [style.--system-color]="system.color">
+            <span class="system-card">
+              <span class="system-index" aria-hidden="true">{{ ($index + 1).toString().padStart(2,'0') }}</span>
+              <span class="system-card-copy">{{ system.label[language()] }}<small>{{ testState(system.id) }}</small></span>
+              <app-icon name="chevron"/>
+            </span>
+          </button>
+        }
+      </div></div>
+    }
+    @case ('profile') {
+      <form class="dialog-content profile-form" (ngSubmit)="profileForm.valid && validAge() && validMeasurement('heightCm') && validMeasurement('weightKg') && saveProfile()" #profileForm="ngForm">
+        <span class="eyebrow">{{ t('demo') }}</span><h2>{{ t('profileTitle') }}</h2><p>{{ t('profileBody') }}</p>
+        <uni-input name="name" [label]="t('name')" [(ngModel)]="profileDraft.name" [required]="true" [maxCharacters]="40" autocomplete="given-name" />
+        <app-searchable-select [label]="t('bodyReference')" [ariaLabel]="t('bodyReference')" [options]="bodyOptions()" [value]="profileDraft.body" [searchable]="false" panelClass="uni-language-picker-options" (valueSelected)="profileDraft.body = $event === 'female' ? 'female' : 'male'" />
+        <app-searchable-select [label]="t('testProfile')" [ariaLabel]="t('testProfile')" [options]="testProfileOptions()" [value]="profileDraft.tests" [searchable]="false" panelClass="uni-language-picker-options" (valueSelected)="profileDraft.tests = $event === 'purchases' ? 'purchases' : 'alex'" />
+        <uni-input name="age" [label]="t('age')" [ngModel]="profileDraft.age" (ngModelChange)="updateAge($event)" [maxCharacters]="3" [error]="validAge() ? '' : t('ageError')" />
+        <div class="profile-measurements">
+          <uni-input name="heightCm" [label]="t('heightCm')" [ngModel]="profileDraft.heightCm" (ngModelChange)="updateMeasurement('heightCm', $event)" [maxCharacters]="6" [error]="validMeasurement('heightCm') ? '' : t('heightError')" />
+          <uni-input name="weightKg" [label]="t('weightKg')" [ngModel]="profileDraft.weightKg" (ngModelChange)="updateMeasurement('weightKg', $event)" [maxCharacters]="6" [error]="validMeasurement('weightKg') ? '' : t('weightError')" />
+        </div>
+        <app-searchable-select [label]="t('sex')" [ariaLabel]="t('sex')" [options]="sexOptions()" [value]="profileDraft.sex" [searchable]="false" panelClass="uni-language-picker-options" (valueSelected)="profileDraft.sex = $event" />
+        <app-searchable-select [label]="t('activity')" [ariaLabel]="t('activity')" [options]="activityOptions()" [value]="profileDraft.activity" [searchable]="false" panelClass="uni-language-picker-options" (valueSelected)="profileDraft.activity = $event" />
+        <button uniButton="custom" class="solid-button" type="submit" [disabled]="profileForm.invalid || !validAge() || !validMeasurement('heightCm') || !validMeasurement('weightKg')">{{ t('save') }}<app-icon name="check"/></button><p class="dialog-note">{{ t('profileNote') }}</p><button uniButton="custom" type="button" class="outline-button mobile-history" (click)="close(); open('history')"><app-icon name="history"/>{{ t('history') }}</button>
+      </form>
+    }
+    @case ('history') {
+      <div class="dialog-content"><span class="eyebrow">{{ t('demoBadge') }}</span><h2>{{ t('history') }}</h2><p>{{ t('latest') }} · {{ date(0) }}</p><div class="history-list">
+        @for (index of [0, 1]; track index) { <button uniButton="custom" (click)="chooseDate(index)" [attr.aria-pressed]="dateIndex() === index"><span class="history-orbit"><app-icon name="activity"/></span><span>{{ date(index) }}<small>{{ markerCount }} {{ t('biomarkerCount') }}</small></span><app-icon [name]="dateIndex() === index ? 'check' : 'chevron'"/></button> }
+      </div></div>
+    }
+    @case ('plan') {
+      <uni-content-transition [value]="0" [content]="planContent" [animateHeight]="true" /><ng-template #planContent>
+      <div class="dialog-content"><span class="eyebrow">{{ t('planned') }}</span><h2>{{ t('plan') }}</h2><p class="dialog-note">{{ t('planNote') }}</p>
+        @if (plannedTests().length) { <div class="plan-list">@for (test of plannedTests(); track test.id) { <div class="plan-row" animate.enter="plan-item-enter" animate.leave="plan-item-leave"><div class="plan-row-inner"><div class="plan-item-content"><span>{{ test.title[language()] }}</span><button appPositionAwareHover class="text-button" (click)="toggleTest(test.id)">{{ t('remove') }}</button></div></div></div> }</div><button appPositionAwareHover class="text-button" (click)="clearPlan()">{{ t('clear') }}</button> }
+        @else { <div class="empty-plan"><app-icon name="spark"/><h3>{{ t('empty') }}</h3><p>{{ t('emptyText') }}</p><button uniButton="custom" class="outline-button" (click)="navigateFromDialog('discover')">{{ t('discover') }}<app-icon name="plus"/></button></div> }
+      </div>
+      </ng-template>
+    }
+    @case ('credits') {
+      <div class="dialog-content credits-content"><span class="eyebrow">BIO STREAM / ATLAS</span><h2>{{ t('credits') }}</h2><h3>Reference anatomy</h3><p>Human Reference Atlas / HuBMAP: detailed organs and adapted outer surfaces, CC BY 4.0. Z-Anatomy: bones and cartilage, CC BY-SA 4.0. BodyParts3D, copyright The Database Center for Life Science: aorta, CC BY 4.0.</p><p>Adapted male/female mannequins have a neutral pelvis without genital anatomy. Internal structures are shared illustrative references, not a scan of the profile owner.</p><a uniLink href="assets/anatomy/CREDITS.txt" target="_blank" rel="noopener noreferrer">Full anatomy credits and adaptations</a><a uniLink href="https://humanatlas.io/3d-reference-library" target="_blank" rel="noopener noreferrer">Human Reference Atlas</a><a uniLink href="https://github.com/Z-Anatomy/Models-of-human-anatomy" target="_blank" rel="noopener noreferrer">Z-Anatomy</a><h3>UniFlow UI</h3><p>© 2026 Bio-Stream Diagnostics Inc. Earth imagery: Solar System Scope / INOVE, CC BY 4.0. Country outlines: Natural Earth, public domain.</p><h3>{{ t('demoBadge') }}</h3><p>{{ t('rangeNote') }}</p><a uniLink href="https://medlineplus.gov/lab-tests/cholesterol-levels/" target="_blank" rel="noopener noreferrer">MedlinePlus — cholesterol</a><a uniLink href="https://medlineplus.gov/lab-tests/hemoglobin-a1c-hba1c-test/" target="_blank" rel="noopener noreferrer">MedlinePlus — HbA1c</a><a uniLink href="https://medlineplus.gov/lab-tests/chloride-blood-test/" target="_blank" rel="noopener noreferrer">MedlinePlus — chloride</a></div>
+    }
+  }
+</div>
+</ng-template>
+
+<div class="toast" role="status" aria-live="polite" [class.visible]="toast()">@if (toast()) { <app-icon name="check"/><span>{{ toast() }}</span> }</div>

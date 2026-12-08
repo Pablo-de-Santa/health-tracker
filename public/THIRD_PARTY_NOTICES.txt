@@ -1,0 +1,176 @@
+# Uniflow UI Proprietary License
+
+Copyright (c) 2026 Bio-Stream Diagnostics Inc.
+All rights reserved, except as expressly granted below.
+
+## 1. Scope
+
+“Library” means the Uniflow UI code, styles, assets and documentation supplied
+under this license. “Application” means a software product with functionality
+beyond providing or redistributing the Library as a component library.
+
+## 2. Permitted use
+
+The copyright holder grants you a worldwide, non-exclusive, royalty-free license
+to download, install, copy and use the Library to develop and operate personal,
+internal and commercial Applications.
+
+You may distribute the Library in compiled or bundled form as part of an
+Application, including serving it to web browsers. You may charge for your
+Application. You may make copies for development, testing, deployment, backups
+and private build caches, and allow employees and contractors to use those copies
+solely for your Application under these terms.
+
+You may configure the Library through its public APIs, documented extension
+points, inputs and theme settings, and write your own components and application
+styles around it. Ordinary automated build processing—including compilation,
+linking, bundling, minification, tree-shaking and asset optimization—is permitted
+when used to integrate the Library into an Application, rather than to create a
+modified standalone library.
+
+## 3. Restrictions
+
+Except for the permissions above, a separate written authorization from the
+copyright holder, or rights that applicable law does not allow to be restricted,
+you may not modify or patch the Library's code, styles, assets or documentation;
+create or distribute a modified version or fork; or redistribute, sublicense,
+sell or republish the Library as a standalone package, component library or
+development kit. This restriction does not apply to your independently written
+Application code and does not transfer ownership of that code to the copyright
+holder.
+
+Retain this license, the copyright notice and applicable third-party notices in
+distributed Application license materials. Do not misrepresent the Library's
+origin or claim endorsement by its copyright holder. No trademark rights are
+granted.
+
+## 4. Third-party materials
+
+Third-party dependencies and separately licensed materials remain governed by
+their own licenses. This license does not remove or restrict rights granted by
+those licenses. Preserve their required notices and satisfy their conditions.
+
+## 5. Warranty and liability
+
+To the extent permitted by applicable law, the Library is provided “as is,”
+without warranties of any kind, including merchantability, fitness for a
+particular purpose and non-infringement. To that extent, the copyright holder is
+not liable for claims, damages or other liability arising from use of the Library.
+No maintenance, updates or support are promised.
+
+## 6. Duration and termination
+
+These permissions continue for the version received while you comply with this
+license. They terminate upon a material breach that remains uncured 30 days after
+written notice from the copyright holder. Upon termination, stop using and
+distributing the Library and remove copies under your control, except copies
+required by law. Rights already granted to compliant Application recipients are
+not terminated solely because their distributor breaches this license.
+
+All rights not expressly granted are reserved. This is a proprietary license,
+not an open-source license.
+
+
+Earth assets
+
+Earth imagery
+
+Solar System Scope / INOVE, based on NASA imagery and elevation data.
+https://www.solarsystemscope.com/textures/
+Creative Commons Attribution 4.0 International:
+https://creativecommons.org/licenses/by/4.0/
+
+Country boundaries
+
+Natural Earth country outlines, public domain.
+Ukraine includes Crimea and Sevastopol using the Ukraine-view boundary dataset.
+https://www.naturalearthdata.com/about/terms-of-use/
+Country outlines are approximate and may differ from official borders.
+
+Flags
+
+flag-icons, MIT license. License included with the bundled SVG flags.
+
+Three.js, Copyright Three.js Authors, MIT license.
+
+
+Bio Stream reference anatomy assets
+
+The combined, adapted body.glb and systems.glb are distributed under CC BY-SA 4.0:
+https://creativecommons.org/licenses/by-sa/4.0/
+Original per-part licenses and attribution are retained below and in manifest.json.
+Changes do not imply endorsement by the source authors.
+
+HUMAN REFERENCE ATLAS / HuBMAP — CC BY 4.0
+https://creativecommons.org/licenses/by/4.0/
+Source library: https://hubmapconsortium.github.io/ccf/pages/ccf-3d-reference-library.html
+Source files: https://github.com/hubmapconsortium/ccf-releases/tree/main/v1.2/models
+VH_M_Heart, VH_M_Kidney_L, VH_M_Kidney_R, VH_M_Liver, VH_M_Lung,
+VH_M_Pancreas, Allen_M_Brain, VH_M_Spinal_Cord, VH_M_Skin, VH_F_Skin,
+VH_M_Small_Intestine, SBU_M_Intestine_Large, VH_M_Spleen, VH_M_Thymus,
+VH_M_Urinary_Bladder, VH_M_Prostate, VH_F_Uterus, VH_F_Ovary_L,
+VH_F_Ovary_R, VH_F_Fallopian_Tube_L, VH_F_Fallopian_Tube_R.
+
+Browne, K., Schlehlein, H., Herr II, B. W., Quardokus, E., Bueckle, A.,
+Börner, K. (2022). HuBMAP CCF 3D Reference Object Library, v1.2.
+Models created by Kristen Browne for the NIAID 3D Printing and
+Biovisualization program. Visible Human reference data: US National Library
+of Medicine. Brain: Allen Human Reference Atlas–3D, 2020; GLB conversion by
+Jim Gee, University of Pennsylvania; mapping assisted by Amy Bernard, Allen Institute.
+
+Adaptations: select and regroup named structures, preserve source transforms,
+bounded-error simplification, lower-detail display meshes, source tissue colors,
+normal reconstruction and meshopt compression. The two outer skin surfaces
+retain the reference human shape, with posture registration to each skeletal frame, voxel
+remeshing, and localized filtering for a neutral pelvis and flat abdomen.
+The male surface has a broad chest contour above a tapered abdomen. The female surface uses a petite shoulder fit,
+a tapered waist, curved hips and a softly defined chest. The distal hand surfaces come
+from the BodyParts3D skin reference. The loading outlines are projections of the
+delivered outer surfaces.
+
+Z-ANATOMY — CC BY-SA 4.0
+Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0.
+Gauthier Kervyn (design, 3D, anatomy); Marcin Zielinski (Blender tooling);
+Lluis Vinent (Unity development); original BodyParts3D model: Kousaku Okubo.
+BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan.
+Source: https://github.com/Z-Anatomy/Unity-app_Z-Anatomy/tree/PC-Version/Z-Anatomy%20PC/Assets/Models/1.0%20Models
+Attribution: https://github.com/Z-Anatomy/Models-of-human-anatomy#attributions
+Files used: SkeletalSystem100.fbx, Joints100.fbx, MuscularSystem100.fbx,
+NervousSystem100.fbx, LymphoidOrgans100.fbx, CardioVascular41.fbx,
+and selected digestive, endocrine, urinary and internal reproductive structures
+from VisceralSystem100.fbx. Z-Anatomy's kidney models and inner-ear models
+are excluded; kidney geometry comes from HRA. External reproductive geometry,
+annotations and reference planes are excluded.
+Adaptations: remove invalid long bridge triangles, repair small mesh tears, normalize units and height,
+regroup structures, create searchable individual structures and aggregate display
+meshes, bounded-error simplification, display LODs,
+normal reconstruction, tissue palettes based on source structure and material
+names, and meshopt compression.
+The default male skeletal frame uses Z-Anatomy. The female frame uses fitted
+Z-Anatomy bones for the elbows, forearms, hands and feet, with supplemental
+cartilage and detailed cutaways where the scan combines separate structures.
+
+BONEHUB VISIBLE HUMAN FEMALE — CC BY 4.0
+Alavi, S. H. and Asseln, M. (2026). Visible Human Full-Skeleton 3D Bone Models.
+https://doi.org/10.57967/hf/10464
+https://huggingface.co/datasets/BoneHub/visible-human-3d-models
+Licensed under https://creativecommons.org/licenses/by/4.0/
+CT provenance: National Library of Medicine Visible Human Project, aligned by
+Andreassen et al., https://doi.org/10.1038/s41597-022-01905-2.
+Adaptations include registering the female cranium, jaw, spine, ribs, sternum,
+shoulder girdle, pelvis and major leg bones to the atlas pose and scale,
+combining them with supplemental Z-Anatomy structures, and simplifying and
+compressing the meshes for display.
+
+BODYPARTS3D — aorta and distal hand skin, CC BY 4.0
+BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International.
+https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html
+https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html
+https://creativecommons.org/licenses/by/4.0/
+Adaptations: select aorta and distal hand surfaces from FJ2810.obj, normalize
+coordinates, blend hand surfaces into the HRA shells, bounded-error simplification,
+new materials, GLB conversion and meshopt compression.
+
+These reference models are fitted together for navigation. Most organ meshes
+are shared between the two skeletal frames. Height and weight settings scale
+the atlas display. The neutral outer surfaces are adapted mannequins.

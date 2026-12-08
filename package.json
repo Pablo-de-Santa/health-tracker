@@ -1,0 +1,40 @@
+{
+  "name": "biostream-health-atlas",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": "^24.15.0 || >=26.0.0" },
+  "scripts": {
+    "start": "ng serve --host 127.0.0.1 --port 4300",
+    "build": "ng build",
+    "typecheck": "tsc -p tsconfig.app.json --noEmit",
+    "test": "node --test scripts/results.test.mjs scripts/camera.test.mjs scripts/geometry.test.mjs",
+    "check:browser": "node scripts/check-browser.mjs",
+    "assets:anatomy": "node scripts/build-anatomy.mjs"
+  },
+  "dependencies": {
+    "@angular/animations": "22.2.0",
+    "@angular/cdk": "22.2.0",
+    "@angular/common": "22.2.0",
+    "@angular/compiler": "22.2.0",
+    "@angular/core": "22.2.0",
+    "@angular/forms": "22.2.0",
+    "@angular/material": "22.2.0",
+    "@angular/platform-browser": "22.2.0",
+    "@angular/router": "22.2.0",
+    "gsap": "3.15.1",
+    "rxjs": "7.8.2",
+    "three": "0.184.0",
+    "tslib": "2.8.1",
+    "uniflow-ui": "0.8.0"
+  },
+  "devDependencies": {
+    "@angular/build": "22.2.0",
+    "@angular/cli": "22.2.0",
+    "@angular/compiler-cli": "22.2.0",
+    "@types/three": "0.184.0",
+    "playwright": "1.62.1",
+    "meshoptimizer": "1.1.1",
+    "typescript": "6.0.2"
+  }
+}

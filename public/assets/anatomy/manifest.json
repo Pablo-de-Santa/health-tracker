@@ -1,0 +1,2073 @@
+{
+  "source": "Z-Anatomy and BoneHub skeletal references; Human Reference Atlas organs and adapted mannequin surfaces; BodyParts3D aorta",
+  "license": "Combined adapted asset: CC BY-SA 4.0; original per-part attribution retained",
+  "height": 1.8,
+  "parts": {
+    "aorta": {
+      "system": "cardio",
+      "min": [
+        -0.006464384961873293,
+        0.17289774119853973,
+        -0.05826936662197113
+      ],
+      "max": [
+        0.0371466763317585,
+        0.5605432987213135,
+        0.03838874399662018
+      ],
+      "center": [
+        0.015341145684942603,
+        0.3667205199599266,
+        -0.009940311312675476
+      ],
+      "triangles": 5000,
+      "source": "BodyParts3D",
+      "license": "CC BY 4.0"
+    },
+    "heart-internals": {
+      "system": "cardio",
+      "min": [
+        -0.024357585236430168,
+        0.4270136058330536,
+        -0.0035392092540860176
+      ],
+      "max": [
+        0.060096606612205505,
+        0.5206061601638794,
+        0.08533120155334473
+      ],
+      "center": [
+        0.01786951068788767,
+        0.4738098829984665,
+        0.040895996149629354
+      ],
+      "triangles": 27115,
+      "source": "Human Reference Atlas / HuBMAP",
+      "sourceFile": "VH_M_Heart.glb",
+      "license": "CC BY 4.0",
+      "structures": 10,
+      "structureNames": [
+        "VH_M_mitral_valve",
+        "VH_M_tricuspid_valve",
+        "VH_M_aortic_valve",
+        "VH_M_pulmonary_valve",
+        "VH_M_papillary_muscle_of_heart_anterior",
+        "VH_M_papillary_muscle_of_heart_anterolateral",
+        "VH_M_papillary_muscle_of_heart_medial",
+        "VH_M_papillary_muscle_of_heart_posterior",
+        "VH_M_papillary_muscle_of_heart_posteromedial",
+        "VH_M_interventricular_septum"
+      ]
+    },
+    "heart-internals-lod": {
+      "system": "cardio",
+      "min": [
+        -0.024162515997886658,
+        0.4270695149898529,
+        -0.0034257243387401104
+      ],
+      "max": [
+        0.060096606612205505,
+        0.5206051468849182,
+        0.08533120155334473
+      ],
+      "center": [
+        0.017967045307159424,
+        0.47383733093738556,
+        0.04095273860730231
+      ],
+      "triangles": 3999,
+      "source": "Human Reference Atlas / HuBMAP",
+      "sourceFile": "VH_M_Heart.glb",
+      "license": "CC BY 4.0",
+      "structures": 10,
+      "structureNames": [
+        "VH_M_mitral_valve",
+        "VH_M_tricuspid_valve",
+        "VH_M_aortic_valve",
+        "VH_M_pulmonary_valve",
+        "VH_M_papillary_muscle_of_heart_anterior",
+        "VH_M_papillary_muscle_of_heart_anterolateral",
+        "VH_M_papillary_muscle_of_heart_medial",
+        "VH_M_papillary_muscle_of_heart_posterior",
+        "VH_M_papillary_muscle_of_heart_posteromedial",
+        "VH_M_interventricular_septum"
+      ],
+      "displayOf": "heart-internals"
+    },
+    "heart": {
+      "system": "cardio",
+      "min": [
+        -0.043448250740766525,
+        0.4330075681209564,
+        -0.015026719309389591
+      ],
+      "max": [
+        0.04084481671452522,
+        0.5288063883781433,
+        0.06578316539525986
+      ],
+      "center": [
+        -0.0013017170131206512,
+        0.48090697824954987,
+        0.025378223042935133
+      ],
+      "triangles": 49252,
+      "source": "Human Reference Atlas / HuBMAP",
+      "sourceFile": "VH_M_Heart.glb",
+      "license": "CC BY 4.0",
+      "structures": 2,
+      "structureNames": [
+        "VH_M_left_cardiac_atrium",
+        "VH_M_right_cardiac_atrium"
+      ]
+    },
+    "heart-lod": {
+      "system": "cardio",
+      "min": [
+        -0.043448250740766525,
+        0.43304991722106934,
+        -0.015026719309389591
+      ],
+      "max": [
+        0.04080774635076523,
+        0.528796374797821,
+        0.06575291603803635
+      ],
+      "center": [
+        -0.0013202521950006485,
+        0.4809231460094452,
+        0.025363098364323378
+      ],
+      "triangles": 9992,
+      "source": "Human Reference Atlas / HuBMAP",
+      "sourceFile": "VH_M_Heart.glb",
+      "license": "CC BY 4.0",
+      "structures": 2,
+      "structureNames": [
+        "VH_M_left_cardiac_atrium",
+        "VH_M_right_cardiac_atrium"
+      ],
+      "displayOf": "heart"
+    },
+    "right-ventricle": {
+      "system": "cardio",
+      "min": [
+        -0.023898741230368614,
+        0.42337116599082947,
+        0.024844808503985405
+      ],
+      "max": [
+        0.05922020599246025,
+        0.5210455060005188,
+        0.09018851816654205
+      ],
+      "center": [
+        0.01766073238104582,
+        0.47220833599567413,
+        0.05751666333526373
+      ],
+      "triangles": 16572,
+      "source": "Human Reference Atlas / HuBMAP",
+      "sourceFile": "VH_M_Heart.glb",
+      "license": "CC BY 4.0",
+      "structures": 1,
+      "structureNames": [
+        "VH_M_heart_right_ventricle"
+      ]
+    },
+    "right-ventricle-lod": {
+      "system": "cardio",
+      "min": [
+        -0.023898741230368614,
+        0.42341184616088867,
+        0.024844808503985405
+      ],
+      "max": [
+        0.05922020599246025,
+        0.5210455060005188,
+        0.08999034762382507
+      ],
+      "center": [
+        0.01766073238104582,
+        0.47222867608070374,
+        0.05741757806390524
+      ],
+      "triangles": 4000,
+      "source": "Human Reference Atlas / HuBMAP",
+      "sourceFile": "VH_M_Heart.glb",
+      "license": "CC BY 4.0",
+      "structures": 1,
+      "structureNames": [
+        "VH_M_heart_right_ventricle"
+      ],
+      "displayOf": "right-ventricle"
+    },
+    "heart-septum": {
+      "system": "cardio",
+      "min": [
+        0.006640857085585594,
+        0.4270136058330536,
+        0.01675344444811344
+      ],
+      "max": [
+        0.05851378291845322,
+        0.4994962513446808,
+        0.08351638913154602
+      ],
+      "center": [
+        0.032577320002019405,
+        0.4632549285888672,
+        0.05013491678982973
+      ],
+      "triangles": 4844,
+      "source": "Human Reference Atlas / HuBMAP",
+      "sourceFile": "VH_M_Heart.glb",
+      "license": "CC BY 4.0",
+      "structures": 1,
+      "structureNames": [
+        "VH_M_interventricular_septum"
+      ]
+    },
+    "left-ventricle": {
+      "system": "cardio",
+      "min": [
+        0.004538715351372957,
+        0.4258945882320404,
+        -0.004836521111428738
+      ],
+      "max": [
+        0.08090293407440186,
+        0.5027065873146057,
+        0.08776848763227463
+      ],
+      "center": [
+        0.042720824712887406,
+        0.46430058777332306,
+        0.041465983260422945
+      ],
+      "triangles": 5610,
+      "source": "Human Reference Atlas / HuBMAP",
+      "sourceFile": "VH_M_Heart.glb",
+      "license": "CC BY 4.0",
+      "structures": 1,
+      "structureNames": [
+        "VH_M_heart_left_ventricle"
+      ]
+    },
+    "left-kidney": {
+      "system": "hydration",
+      "min": [
+        0.03372572734951973,
+        0.24982765316963196,
+        -0.06865017116069794
+      ],
+      "max": [
+        0.10943610966205597,
+        0.35637569427490234,
+        0.01378011703491211
+      ],
+      "center": [
+        0.07158091850578785,
+        0.30310167372226715,
+        -0.027435027062892914
+      ],
+      "triangles": 6733,
+      "source": "Human Reference Atlas / HuBMAP",
+      "sourceFile": "VH_M_Kidney_L.glb",
+      "license": "CC BY 4.0",
+      "structures": 1,
+      "structureNames": [
+        "VH_M_kidney_capsule_L"
+      ]
+    },
+    "left-kidney-lod": {
+      "system": "hydration",
+      "min": [
+        0.03372572734951973,
+        0.24982765316963196,
+        -0.06865017116069794
+      ],
+      "max": [
+        0.10943610966205597,
+        0.35637569427490234,
+        0.01378011703491211
+      ],
+      "center": [
+        0.07158091850578785,
+        0.30310167372226715,
+        -0.027435027062892914
+      ],
+      "triangles": 3999,
+      "source": "Human Reference Atlas / HuBMAP",
+      "sourceFile": "VH_M_Kidney_L.glb",
+      "license": "CC BY 4.0",
+      "structures": 1,
+      "structureNames": [
+        "VH_M_kidney_capsule_L"
+      ],
+      "displayOf": "left-kidney"
+    },
+    "left-kidney-cortex": {
+      "system": "hydration",
+      "min": [
+        0.03450758755207062,
+        0.2509874403476715,
+        -0.06735967844724655
+      ],
+      "max": [
+        0.10868445783853531,
+        0.3554709851741791,
+        0.013450984843075275
+      ],
+      "center": [
+        0.07159602269530296,
+        0.3032292127609253,
+        -0.026954346802085638
+      ],
+      "triangles": 28448,
+      "source": "Human Reference Atlas / HuBMAP",
+      "sourceFile": "VH_M_Kidney_L.glb",
+      "license": "CC BY 4.0",
+      "structures": 3,
+      "structureNames": [
+        "VH_M_hilum_of_kidney_L",
+        "VH_M_renal_column_L",
+        "VH_M_outer_cortex_of_kidney_L"
+      ]
+    },
+    "left-kidney-cortex-lod": {
+      "system": "hydration",
+      "min": [
+        0.034740954637527466,
+        0.2509874403476715,
+        -0.06735967844724655
+      ],
+      "max": [
+        0.10868445783853531,
+        0.3551732897758484,
+        0.01335357315838337
+      ],
+      "center": [
+        0.07171270623803139,
+        0.30308036506175995,
+        -0.02700305264443159
+      ],
+      "triangles": 4000,
+      "source": "Human Reference Atlas / HuBMAP",
+      "sourceFile": "VH_M_Kidney_L.glb",
+      "license": "CC BY 4.0",
+      "structures": 3,
+      "structureNames": [
+        "VH_M_hilum_of_kidney_L",
+        "VH_M_renal_column_L",
+        "VH_M_outer_cortex_of_kidney_L"
+      ],
+      "displayOf": "left-kidney-cortex"
+    },
+    "left-kidney-medulla": {
+      "system": "hydration",
+      "min": [
+        0.04092293232679367,
+        0.25821441411972046,
+        -0.06154625862836838
+      ],
+      "max": [
+        0.09973359853029251,
+        0.34797462821006775,
+        0.0048259855248034
+      ],
+      "center": [
+        0.07032826542854309,
+        0.3030945211648941,
+        -0.02836013655178249
+      ],
+      "triangles": 15390,
+      "source": "Human Reference Atlas / HuBMAP",
+      "sourceFile": "VH_M_Kidney_L.glb",
+      "license": "CC BY 4.0",
+      "structures": 18,
+      "structureNames": [
+        "VH_M_renal_papilla_L_a",
+        "VH_M_renal_papilla_L_b",
+        "VH_M_renal_papilla_L_c",
+        "VH_M_renal_papilla_L_d",
+        "VH_M_renal_papilla_L_e",
+        "VH_M_renal_papilla_L_f",
+        "VH_M_renal_papilla_L_g",
+        "VH_M_renal_papilla_L_h",
+        "VH_M_renal_papilla_L_i",
+        "VH_M_renal_pyramid_L_a",
+        "VH_M_renal_pyramid_L_b",
+        "VH_M_renal_pyramid_L_c",
+        "VH_M_renal_pyramid_L_d",
+        "VH_M_renal_pyramid_L_e",
+        "VH_M_renal_pyramid_L_f",
+        "VH_M_renal_pyramid_L_g",
+        "VH_M_renal_pyramid_L_h",
+        "VH_M_renal_pyramid_L_i"
+      ]
+    },
+    "left-kidney-medulla-lod": {
+      "system": "hydration",
+      "min": [
+        0.04092293232679367,
+        0.25823327898979187,
+        -0.06154625862836838
+      ],
+      "max": [
+        0.09973359853029251,
+        0.34794849157333374,
+        0.0048125265166163445
+      ],
+      "center": [
+        0.07032826542854309,
+        0.3030908852815628,
+        -0.028366866055876017
+      ],
+      "triangles": 4000,
+      "source": "Human Reference Atlas / HuBMAP",
+      "sourceFile": "VH_M_Kidney_L.glb",
+      "license": "CC BY 4.0",
+      "structures": 18,
+      "structureNames": [
+        "VH_M_renal_papilla_L_a",
+        "VH_M_renal_papilla_L_b",
+        "VH_M_renal_papilla_L_c",
+        "VH_M_renal_papilla_L_d",
+        "VH_M_renal_papilla_L_e",
+        "VH_M_renal_papilla_L_f",
+        "VH_M_renal_papilla_L_g",
+        "VH_M_renal_papilla_L_h",
+        "VH_M_renal_papilla_L_i",
+        "VH_M_renal_pyramid_L_a",
+        "VH_M_renal_pyramid_L_b",
+        "VH_M_renal_pyramid_L_c",
+        "VH_M_renal_pyramid_L_d",
+        "VH_M_renal_pyramid_L_e",
+        "VH_M_renal_pyramid_L_f",
+        "VH_M_renal_pyramid_L_g",
+        "VH_M_renal_pyramid_L_h",
+        "VH_M_renal_pyramid_L_i"
+      ],
+      "displayOf": "left-kidney-medulla"
+    },
+    "right-kidney": {
+      "system": "hydration",
+      "min": [
+        -0.09693148732185364,
+        0.22901256382465363,
+        -0.051373984664678574
+      ],
+      "max": [
+        -0.031435463577508926,
+        0.3415471911430359,
+        0.02497982420027256
+      ],
+      "center": [
+        -0.06418347544968128,
+        0.28527987748384476,
+        -0.013197080232203007
+      ],
+      "triangles": 5700,
+      "source": "Human Reference Atlas / HuBMAP",
+      "sourceFile": "VH_M_Kidney_R.glb",
+      "license": "CC BY 4.0",
+      "structures": 1,
+      "structureNames": [
+        "VH_M_kidney_capsule_R"
+      ]
+    },
+    "right-kidney-cortex": {
+      "system": "hydration",
+      "min": [
+        -0.09680672734975815,
+        0.22913745045661926,
+        -0.05128176137804985
+      ],
+      "max": [
+        -0.031501688063144684,
+        0.3414374887943268,
+        0.02483849786221981
+      ],
+      "center": [
+        -0.06415420770645142,
+        0.285287469625473,
+        -0.01322163175791502
+      ],
+      "triangles": 28434,
+      "source": "Human Reference Atlas / HuBMAP",
+      "sourceFile": "VH_M_Kidney_R.glb",
+      "license": "CC BY 4.0",
+      "structures": 3,
+      "structureNames": [
+        "VH_M_hilum_of_kidney_R",
+        "VH_M_renal_column_R",
+        "VH_M_outer_cortex_of_kidney_R"
+      ]
+    },
+    "right-kidney-cortex-lod": {
+      "system": "hydration",
+      "min": [
+        -0.09680672734975815,
+        0.22913745045661926,
+        -0.05102892220020294
+      ],
+      "max": [
+        -0.031501688063144684,
+        0.34128642082214355,
+        0.02483849786221981
+      ],
+      "center": [
+        -0.06415420770645142,
+        0.2852119356393814,
+        -0.013095212168991566
+      ],
+      "triangles": 4000,
+      "source": "Human Reference Atlas / HuBMAP",
+      "sourceFile": "VH_M_Kidney_R.glb",
+      "license": "CC BY 4.0",
+      "structures": 3,
+      "structureNames": [
+        "VH_M_hilum_of_kidney_R",
+        "VH_M_renal_column_R",
+        "VH_M_outer_cortex_of_kidney_R"
+      ],
+      "displayOf": "right-kidney-cortex"
+    },
+    "right-kidney-medulla": {
+      "system": "hydration",
+      "min": [
+        -0.08734680712223053,
+        0.23662638664245605,
+        -0.04284639656543732
+      ],
+      "max": [
+        -0.04031406715512276,
+        0.3344762623310089,
+        0.01830282248556614
+      ],
+      "center": [
+        -0.06383043713867664,
+        0.2855513244867325,
+        -0.012271787039935589
+      ],
+      "triangles": 16578,
+      "source": "Human Reference Atlas / HuBMAP",
+      "sourceFile": "VH_M_Kidney_R.glb",
+      "license": "CC BY 4.0",
+      "structures": 20,
+      "structureNames": [
+        "VH_M_renal_papilla_R_j",
+        "VH_M_renal_papilla_R_i",
+        "VH_M_renal_papilla_R_h",
+        "VH_M_renal_papilla_R_g",
+        "VH_M_renal_papilla_R_f",
+        "VH_M_renal_papilla_R_e",
+        "VH_M_renal_papilla_R_d",
+        "VH_M_renal_papilla_R_c",
+        "VH_M_renal_papilla_R_b",
+        "VH_M_renal_papilla_R_a",
+        "VH_M_renal_pyramid_a",
+        "VH_M_renal_pyramid_b",
+        "VH_M_renal_pyramid_c",
+        "VH_M_renal_pyramid_d",
+        "VH_M_renal_pyramid_e",
+        "VH_M_renal_pyramid_f",
+        "VH_M_renal_pyramid_g",
+        "VH_M_renal_pyramid_h",
+        "VH_M_renal_pyramid_i",
+        "VH_M_renal_pyramid_j"
+      ]
+    },
+    "right-kidney-medulla-lod": {
+      "system": "hydration",
+      "min": [
+        -0.08730372041463852,
+        0.23664093017578125,
+        -0.04284639656543732
+      ],
+      "max": [
+        -0.04037058725953102,
+        0.33443325757980347,
+        0.01830282248556614
+      ],
+      "center": [
+        -0.06383715383708477,
+        0.28553709387779236,
+        -0.012271787039935589
+      ],
+      "triangles": 4000,
+      "source": "Human Reference Atlas / HuBMAP",
+      "sourceFile": "VH_M_Kidney_R.glb",
+      "license": "CC BY 4.0",
+      "structures": 20,
+      "structureNames": [
+        "VH_M_renal_papilla_R_j",
+        "VH_M_renal_papilla_R_i",
+        "VH_M_renal_papilla_R_h",
+        "VH_M_renal_papilla_R_g",
+        "VH_M_renal_papilla_R_f",
+        "VH_M_renal_papilla_R_e",
+        "VH_M_renal_papilla_R_d",
+        "VH_M_renal_papilla_R_c",
+        "VH_M_renal_papilla_R_b",
+        "VH_M_renal_papilla_R_a",
+        "VH_M_renal_pyramid_a",
+        "VH_M_renal_pyramid_b",
+        "VH_M_renal_pyramid_c",
+        "VH_M_renal_pyramid_d",
+        "VH_M_renal_pyramid_e",
+        "VH_M_renal_pyramid_f",
+        "VH_M_renal_pyramid_g",
+        "VH_M_renal_pyramid_h",
+        "VH_M_renal_pyramid_i",
+        "VH_M_renal_pyramid_j"
+      ],
+      "displayOf": "right-kidney-medulla"
+    },
+    "liver-segments": {
+      "system": "metabolic",
+      "min": [
+        -0.13227854669094086,
+        0.2810938060283661,
+        -0.08957931399345398
+      ],
+      "max": [
+        0.05706906318664551,
+        0.453429639339447,
+        0.11217745393514633
+      ],
+      "center": [
+        -0.037604741752147675,
+        0.36726172268390656,
+        0.011299069970846176
+      ],
+      "triangles": 20227,
+      "source": "Human Reference Atlas / HuBMAP",
+      "sourceFile": "VH_M_Liver.glb",
+      "license": "CC BY 4.0",
+      "structures": 25,
+      "structureNames": [
+        "VH_M_bare_area_of_liver",
+        "VH_M_diaphragmatic_surface",
+        "VH_M_suprarenal_impression_of_liver",
+        "VH_M_renal_impression_of_liver",
+        "VH_M_gastric_impression_of_liver",
+        "VH_M_colic_impression_of_liver",
+        "VH_M_esophageal_impression_of_liver",
+        "VH_M_duodenal_impression_of_liver",
+        "VH_M_porta_hepatis",
+        "VH_M_caudate_lobe_of_liver",
+        "VH_M_right_posteroinferior_segment",
+        "VH_M_right_posterosuperior_segment",
+        "VH_M_right_anterosuperior_segment",
+        "VH_M_right_anteroinferior_segment",
+        "VH_M_left_anterolateral_segment",
+        "VH_M_left_posterolateral_segment",
+        "VH_M_left_superiomedial_segment",
+        "VH_M_left_inferomedial_segment",
+        "VH_M_quadrate_lobe_of_liver",
+        "VH_M_hepataduodenal_ligament",
+        "VH_M_ligamentum_venosum",
+        "VH_M_round_ligament_of_liver",
+        "VH_M_triangular_ligament_of_liver",
+        "VH_M_falciform_ligament",
+        "VH_M_coronary_ligament_of_liver"
+      ]
+    },
+    "liver-segments-lod": {
+      "system": "metabolic",
+      "min": [
+        -0.1319751739501953,
+        0.2810938060283661,
+        -0.08957931399345398
+      ],
+      "max": [
+        0.05706906318664551,
+        0.453429639339447,
+        0.11217745393514633
+      ],
+      "center": [
+        -0.0374530553817749,
+        0.36726172268390656,
+        0.011299069970846176
+      ],
+      "triangles": 3999,
+      "source": "Human Reference Atlas / HuBMAP",
+      "sourceFile": "VH_M_Liver.glb",
+      "license": "CC BY 4.0",
+      "structures": 25,
+      "structureNames": [
+        "VH_M_bare_area_of_liver",
+        "VH_M_diaphragmatic_surface",
+        "VH_M_suprarenal_impression_of_liver",
+        "VH_M_renal_impression_of_liver",
+        "VH_M_gastric_impression_of_liver",
+        "VH_M_colic_impression_of_liver",
+        "VH_M_esophageal_impression_of_liver",
+        "VH_M_duodenal_impression_of_liver",
+        "VH_M_porta_hepatis",
+        "VH_M_caudate_lobe_of_liver",
+        "VH_M_right_posteroinferior_segment",
+        "VH_M_right_posterosuperior_segment",
+        "VH_M_right_anterosuperior_segment",
+        "VH_M_right_anteroinferior_segment",
+        "VH_M_left_anterolateral_segment",
+        "VH_M_left_posterolateral_segment",
+        "VH_M_left_superiomedial_segment",
+        "VH_M_left_inferomedial_segment",
+        "VH_M_quadrate_lobe_of_liver",
+        "VH_M_hepataduodenal_ligament",
+        "VH_M_ligamentum_venosum",
+        "VH_M_round_ligament_of_liver",
+        "VH_M_triangular_ligament_of_liver",
+        "VH_M_falciform_ligament",
+        "VH_M_coronary_ligament_of_liver"
+      ],
+      "displayOf": "liver-segments"
+    },
+    "liver": {
+      "system": "metabolic",
+      "min": [
+        -0.13321492075920105,
+        0.2799736559391022,
+        -0.08559804409742355
+      ],
+      "max": [
+        0.05809883773326874,
+        0.45452821254730225,
+        0.10829298943281174
+      ],
+      "center": [
+        -0.037558041512966156,
+        0.3672509342432022,
+        0.011347472667694092
+      ],
+      "triangles": 16716,
+      "source": "Human Reference Atlas / HuBMAP",
+      "sourceFile": "VH_M_Liver.glb",
+      "license": "CC BY 4.0",
+      "structures": 1,
+      "structureNames": [
+        "VH_M_liver_capsule"
+      ]
+    },
+    "liver-lod": {
+      "system": "metabolic",
+      "min": [
+        -0.13320864737033844,
+        0.27997711300849915,
+        -0.08559804409742355
+      ],
+      "max": [
+        0.05809805914759636,
+        0.45452821254730225,
+        0.10819289833307266
+      ],
+      "center": [
+        -0.03755529411137104,
+        0.3672526627779007,
+        0.011297427117824554
+      ],
+      "triangles": 4000,
+      "source": "Human Reference Atlas / HuBMAP",
+      "sourceFile": "VH_M_Liver.glb",
+      "license": "CC BY 4.0",
+      "structures": 1,
+      "structureNames": [
+        "VH_M_liver_capsule"
+      ],
+      "displayOf": "liver"
+    },
+    "left-lung": {
+      "system": "respiratory",
+      "min": [
+        -0.10287224501371384,
+        0.39407211542129517,
+        -0.09099474549293518
+      ],
+      "max": [
+        0.13444295525550842,
+        0.668142557144165,
+        0.09747371822595596
+      ],
+      "center": [
+        0.015785355120897293,
+        0.5311073362827301,
+        0.0032394863665103912
+      ],
+      "triangles": 93615,
+      "source": "Human Reference Atlas / HuBMAP",
+      "sourceFile": "VH_M_Lung.glb",
+      "license": "CC BY 4.0",
+      "structures": 29,
+      "structureNames": [
+        "VH_M_hilum_L",
+        "VH_M_hilum_upper_L",
+        "VH_M_left_lingula_superior_bronchopulmonary_segment",
+        "VH_M_left_posterior_bronchopulmonary_segment",
+        "VH_M_left_anterior_bronchopulmonary_segment",
+        "VH_M_left_apical_bronchopulmonary_segment",
+        "VH_M_left_lingula_inferior_bronchopulmonary_segment",
+        "VH_M_hilum_lower_L",
+        "VH_M_left_anterior_basal_bronchopulmonary_segment",
+        "VH_M_left_lateral_basal_bronchopulmonary_segment",
+        "VH_M_left_medial_basal_bronchopulmonary_segment",
+        "VH_M_left_posetrior_basal_bronchopulmonary_segment",
+        "VH_M_left_superior_bronchopulmonary_segment",
+        "VH_M_bronchial_cartilage",
+        "VH_M_arytenoid_cartilage_L",
+        "VH_M_corniculate_cartilage_L",
+        "VH_M_left_main_bronchus",
+        "VH_M_left_superior_lobar_bronchus",
+        "VH_M_left_inferior_lobar_bronchus",
+        "VH_M_left_superior_bronchus",
+        "VH_M_left_posterior_basal_bronchus",
+        "VH_M_left_medial_basal_bronchus",
+        "VH_M_left_apical_bronchus",
+        "VH_M_left_anterior_bronchus",
+        "VH_M_left_lingular_bronchus",
+        "VH_M_left_lingula_superior_bronchus",
+        "VH_M_left_lingula_inferior_bronchus",
+        "VH_M_left_lateral_basal_bronchus",
+        "VH_M_left_anterior_basal_bronchus"
+      ]
+    },
+    "left-lung-lod": {
+      "system": "respiratory",
+      "min": [
+        -0.09519890695810318,
+        0.39407211542129517,
+        -0.09088997542858124
+      ],
+      "max": [
+        0.13413237035274506,
+        0.6679620146751404,
+        0.09747371822595596
+      ],
+      "center": [
+        0.019466731697320938,
+        0.5310170650482178,
+        0.0032918713986873627
+      ],
+      "triangles": 9544,
+      "source": "Human Reference Atlas / HuBMAP",
+      "sourceFile": "VH_M_Lung.glb",
+      "license": "CC BY 4.0",
+      "structures": 29,
+      "structureNames": [
+        "VH_M_hilum_L",
+        "VH_M_hilum_upper_L",
+        "VH_M_left_lingula_superior_bronchopulmonary_segment",
+        "VH_M_left_posterior_bronchopulmonary_segment",
+        "VH_M_left_anterior_bronchopulmonary_segment",
+        "VH_M_left_apical_bronchopulmonary_segment",
+        "VH_M_left_lingula_inferior_bronchopulmonary_segment",
+        "VH_M_hilum_lower_L",
+        "VH_M_left_anterior_basal_bronchopulmonary_segment",
+        "VH_M_left_lateral_basal_bronchopulmonary_segment",
+        "VH_M_left_medial_basal_bronchopulmonary_segment",
+        "VH_M_left_posetrior_basal_bronchopulmonary_segment",
+        "VH_M_left_superior_bronchopulmonary_segment",
+        "VH_M_bronchial_cartilage",
+        "VH_M_arytenoid_cartilage_L",
+        "VH_M_corniculate_cartilage_L",
+        "VH_M_left_main_bronchus",
+        "VH_M_left_superior_lobar_bronchus",
+        "VH_M_left_inferior_lobar_bronchus",
+        "VH_M_left_superior_bronchus",
+        "VH_M_left_posterior_basal_bronchus",
+        "VH_M_left_medial_basal_bronchus",
+        "VH_M_left_apical_bronchus",
+        "VH_M_left_anterior_bronchus",
+        "VH_M_left_lingular_bronchus",
+        "VH_M_left_lingula_superior_bronchus",
+        "VH_M_left_lingula_inferior_bronchus",
+        "VH_M_left_lateral_basal_bronchus",
+        "VH_M_left_anterior_basal_bronchus"
+      ],
+      "displayOf": "left-lung"
+    },
+    "right-lung": {
+      "system": "respiratory",
+      "min": [
+        -0.12497565895318985,
+        0.38561198115348816,
+        -0.09223982691764832
+      ],
+      "max": [
+        0.02530587464570999,
+        0.7001882791519165,
+        0.09729213267564774
+      ],
+      "center": [
+        -0.04983489215373993,
+        0.5429001301527023,
+        0.00252615287899971
+      ],
+      "triangles": 87119,
+      "source": "Human Reference Atlas / HuBMAP",
+      "sourceFile": "VH_M_Lung.glb",
+      "license": "CC BY 4.0",
+      "structures": 38,
+      "structureNames": [
+        "VH_M_hilum_R",
+        "VH_M_right_lateral_bronchopulmonary_segment",
+        "VH_M_right_medial_bronchopulmonary_segment",
+        "VH_M_hilum_middle_R",
+        "VH_M_hilum_lower_R",
+        "VH_M_right_anterior_basal_bronchopulmonary_segment",
+        "VH_M_right_lateral_basal_bronchopulmonary_segment",
+        "VH_M_right_medial_basal_bronchopulmonary_segment",
+        "VH_M_right_posterior_basal_bronchopulmonary_segment",
+        "VH_M_right_superior_bronchopulmonary_segment",
+        "VH_M_right_apical_bronchopulmonary_segment",
+        "VH_M_right_posterior_bronchopulmonary_segment",
+        "VH_M_right_anterior_bronchopulmonary_segment",
+        "VH_M_hilum_upper_R",
+        "VH_M_trachea",
+        "VH_M_carina",
+        "VH_M_cricoid_cartilage",
+        "VH_M_epiglottic_cartilage",
+        "VH_M_thyroid_cartilage",
+        "VH_M_arytenoid_cartilage_R",
+        "VH_M_corniculate_cartilage_R",
+        "VH_M_tracheal_cartilage",
+        "VH_M_right_main_bronchus",
+        "VH_M_right_intermediate_bronchus",
+        "VH_M_right_middle_lobar_bronchus",
+        "VH_M_right_superior_lobar_bronchus",
+        "VH_M_right_anterior_bronchus",
+        "VH_M_right_lateral_basal_bronchus",
+        "VH_M_right_lateral_bronchus",
+        "VH_M_right_lower_lobar_bronchus",
+        "VH_M_right_medial_basal_bronchus",
+        "VH_M_right_medial_bronchus",
+        "VH_M_right_posterior_basal",
+        "VH_M_right_posterior_bronchus",
+        "VH_M_right_superior_bronchus",
+        "VH_M_right_apical_bronchus",
+        "VH_M_right_anterior_basal_bronchus",
+        "VH_M_bronchus"
+      ]
+    },
+    "right-lung-lod": {
+      "system": "respiratory",
+      "min": [
+        -0.12452394515275955,
+        0.38561198115348816,
+        -0.09223982691764832
+      ],
+      "max": [
+        0.02514181099832058,
+        0.7001882791519165,
+        0.09729213267564774
+      ],
+      "center": [
+        -0.049691067077219486,
+        0.5429001301527023,
+        0.00252615287899971
+      ],
+      "triangles": 7743,
+      "source": "Human Reference Atlas / HuBMAP",
+      "sourceFile": "VH_M_Lung.glb",
+      "license": "CC BY 4.0",
+      "structures": 38,
+      "structureNames": [
+        "VH_M_hilum_R",
+        "VH_M_right_lateral_bronchopulmonary_segment",
+        "VH_M_right_medial_bronchopulmonary_segment",
+        "VH_M_hilum_middle_R",
+        "VH_M_hilum_lower_R",
+        "VH_M_right_anterior_basal_bronchopulmonary_segment",
+        "VH_M_right_lateral_basal_bronchopulmonary_segment",
+        "VH_M_right_medial_basal_bronchopulmonary_segment",
+        "VH_M_right_posterior_basal_bronchopulmonary_segment",
+        "VH_M_right_superior_bronchopulmonary_segment",
+        "VH_M_right_apical_bronchopulmonary_segment",
+        "VH_M_right_posterior_bronchopulmonary_segment",
+        "VH_M_right_anterior_bronchopulmonary_segment",
+        "VH_M_hilum_upper_R",
+        "VH_M_trachea",
+        "VH_M_carina",
+        "VH_M_cricoid_cartilage",
+        "VH_M_epiglottic_cartilage",
+        "VH_M_thyroid_cartilage",
+        "VH_M_arytenoid_cartilage_R",
+        "VH_M_corniculate_cartilage_R",
+        "VH_M_tracheal_cartilage",
+        "VH_M_right_main_bronchus",
+        "VH_M_right_intermediate_bronchus",
+        "VH_M_right_middle_lobar_bronchus",
+        "VH_M_right_superior_lobar_bronchus",
+        "VH_M_right_anterior_bronchus",
+        "VH_M_right_lateral_basal_bronchus",
+        "VH_M_right_lateral_bronchus",
+        "VH_M_right_lower_lobar_bronchus",
+        "VH_M_right_medial_basal_bronchus",
+        "VH_M_right_medial_bronchus",
+        "VH_M_right_posterior_basal",
+        "VH_M_right_posterior_bronchus",
+        "VH_M_right_superior_bronchus",
+        "VH_M_right_apical_bronchus",
+        "VH_M_right_anterior_basal_bronchus",
+        "VH_M_bronchus"
+      ],
+      "displayOf": "right-lung"
+    },
+    "pancreas": {
+      "system": "metabolic",
+      "min": [
+        -0.03396104648709297,
+        0.3035663664340973,
+        -0.0326540544629097
+      ],
+      "max": [
+        0.07751616090536118,
+        0.3755899667739868,
+        0.05098636448383331
+      ],
+      "center": [
+        0.021777557209134102,
+        0.33957816660404205,
+        0.009166155010461807
+      ],
+      "triangles": 8496,
+      "source": "Human Reference Atlas / HuBMAP",
+      "sourceFile": "VH_M_Pancreas.glb",
+      "license": "CC BY 4.0",
+      "structures": 5,
+      "structureNames": [
+        "VH_M_body_of_pancreas",
+        "VH_M_tail_of_pancreas",
+        "VH_M_head_of_pancreas",
+        "VH_M_neck_of_pancreas",
+        "VH_M_uncinate_process_of_the_pancreas"
+      ]
+    },
+    "pancreas-lod": {
+      "system": "metabolic",
+      "min": [
+        -0.03391023725271225,
+        0.30361053347587585,
+        -0.0326540544629097
+      ],
+      "max": [
+        0.07751616090536118,
+        0.3755899667739868,
+        0.05098636448383331
+      ],
+      "center": [
+        0.021802961826324463,
+        0.33960025012493134,
+        0.009166155010461807
+      ],
+      "triangles": 4000,
+      "source": "Human Reference Atlas / HuBMAP",
+      "sourceFile": "VH_M_Pancreas.glb",
+      "license": "CC BY 4.0",
+      "structures": 5,
+      "structureNames": [
+        "VH_M_body_of_pancreas",
+        "VH_M_tail_of_pancreas",
+        "VH_M_head_of_pancreas",
+        "VH_M_neck_of_pancreas",
+        "VH_M_uncinate_process_of_the_pancreas"
+      ],
+      "displayOf": "pancreas"
+    },
+    "brain": {
+      "system": "neural",
+      "min": [
+        -0.06827865540981293,
+        0.756519079208374,
+        -0.08467498421669006
+      ],
+      "max": [
+        0.06809858232736588,
+        0.9026150107383728,
+        0.0823645293712616
+      ],
+      "center": [
+        -0.000090036541223526,
+        0.8295670449733734,
+        -0.0011552274227142334
+      ],
+      "triangles": 414932,
+      "source": "Human Reference Atlas / HuBMAP",
+      "sourceFile": "Allen_M_Brain.glb",
+      "license": "CC BY 4.0",
+      "structures": 283,
+      "structureNames": [
+        "Allen_olfactory_bulb_L",
+        "Allen_anterior_olfactory_nucleus_L",
+        "Allen_piriform_region_L",
+        "Allen_frontal_agranular_insular_cortex_area_Fl_L",
+        "Allen_temporal_agranular_insular_cortex_area_Tl_L",
+        "Allen_head_of_caudate_L",
+        "Allen_body_of_caudate_L",
+        "Allen_tail_of_caudate_L",
+        "Allen_putamen_L",
+        "Allen_nucleus_accumbens_L",
+        "Allen_external_segment_of_globus_pallidus_L",
+        "Allen_internal_segment_of_globus_pallidus_L",
+        "Allen_claustrum_L",
+        "Allen_basal_forebrain_L",
+        "Allen_septal_nuclei_L",
+        "Allen_amygdaloid_complex_L",
+        "Allen_anterior_amygdaloid_area_L",
+        "Allen_central_nuclear_group_L",
+        "Allen_lateral_nucleus_L",
+        "Allen_basolateral_nucleus_basal_nucleus_L",
+        "Allen_basomedial_nucleus_accessory_basal_nucleus_L",
+        "Allen_anterior_cortical_nucleus_L",
+        "Allen_posterior_cortical_nucleus_L",
+        "Allen_medial_nucleus_L",
+        "Allen_amygdalohippocampal_area_L",
+        "Allen_bed_nucleus_of_stria_terminalis_L",
+        "Allen_thalamus_L",
+        "Allen_anterior_nuclear_complex_of_thalamus_L",
+        "Allen_lateral_dorsal_nucleus_of_thalamus_L",
+        "Allen_mediodorsal_nucleus_of_thalamus_L",
+        "Allen_reuniens_nucleus_medioventral_nucleus_of_thalamus_L",
+        "Allen_lateral_posterior_nucleus_of_thalamus_L",
+        "Allen_pulvinar_of_thalamus_L",
+        "Allen_ventral_anterior_nucleus_of_thalamus_L",
+        "Allen_ventral_lateral_nucleus_of_thalamus_L",
+        "Allen_ventral_posterior_lateral_nucleus_L",
+        "Allen_ventral_posterior_medial_nucleus_L",
+        "Allen_dorsal_lateral_geniculate_nucleus_L",
+        "Allen_medial_geniculate_nuclei_L",
+        "Allen_centromedian_nucleus_of_thalamus_L",
+        "Allen_parafascicular_nucleus_of_thalamus_L",
+        "Allen_habenular_nuclei_L",
+        "Allen_pineal_body_L",
+        "Allen_zona_incerta_L",
+        "Allen_supraoptic_region_of_HTH_L",
+        "Allen_preoptic_region_of_HTH_L",
+        "Allen_tuberal_region_of_HTH_L",
+        "Allen_white_matter_of_forebrain_L",
+        "Allen_anterior_commissure_L",
+        "Allen_corpus_callosum_L",
+        "Allen_fornix_L",
+        "Allen_mammillothalamic_tract_L",
+        "Allen_optic_tract_L",
+        "Allen_anterior_horn_of_lateral_ventricle_L",
+        "Allen_body_of_lateral_ventricle_L",
+        "Allen_posterior_horn_of_lateral_ventricle_L",
+        "Allen_inferior_horn_of_lateral_ventricle_L",
+        "Allen_third_ventricle_L",
+        "Allen_cerebellar_vermis_L",
+        "Allen_cerebellar_deep_nuclei_L",
+        "Allen_white_matter_of_hindbrain_L",
+        "Allen_olfactory_tract_L",
+        "Allen_precentral_gyrus_L",
+        "Allen_superior_frontal_gyrus_L",
+        "Allen_middle_frontal_gyrus_L",
+        "Allen_inferior_frontal_gyrus_triangular_part_L",
+        "Allen_inferior_frontal_gyrus_opercular_part_L",
+        "Allen_gyrus_rectus_straight_gyrus_L",
+        "Allen_medial_orbital_gyrus_L",
+        "Allen_anterior_intermediate_orbital_gyrus_L",
+        "Allen_posterior_intermediate_orbital_gyrus_L",
+        "Allen_lateral_orbital_gyrus_L",
+        "Allen_paracentral_lobule_rostral_part_L",
+        "Allen_frontal_operculum_L",
+        "Allen_postcentral_gyrus_L",
+        "Allen_supraparietal_lobule_L",
+        "Allen_supramarginal_gyrus_L",
+        "Allen_angular_gyrus_L",
+        "Allen_precuneus_L",
+        "Allen_paracentral_lobule_caudal_part_L",
+        "Allen_superior_temporal_gyrus_L",
+        "Allen_middle_temporal_gyrus_L",
+        "Allen_inferior_temporal_gyrus_L",
+        "Allen_occipitotemporal_fusiform_gyrus_temporal_part_L",
+        "Allen_transverse_temporal_gyrus_Heschls_gyrus_L",
+        "Allen_planum_temporale_L",
+        "Allen_temporal_pole_L",
+        "Allen_planum_polare_L",
+        "Allen_occipital_pole_L",
+        "Allen_cuneus_L",
+        "Allen_lingual_gyrus_medial_occipitotemporal_gyrus_L",
+        "Allen_lateral_occipitotemporal_fusiform_gyrus_occipital_part_L",
+        "Allen_inferior_occipital_gyrus_L",
+        "Allen_superior_occipital_gyrus_L",
+        "Allen_cingulate_gyrus_rostral_anterior_part_L",
+        "Allen_cingulate_gyrus_caudal_posterior_part_L",
+        "Allen_ingulo_parahippocampal_isthmus_L",
+        "Allen_subcallosal_gyrus_parolfactory_gyrus_L",
+        "Allen_anterior_parahippocampal_gyrus_L",
+        "Allen_posterior_parahippocampal_gyrus_L",
+        "Allen_gyrus_ambiens_L",
+        "Allen_head_of_hippocampus_L",
+        "Allen_body_of_hippocampus_L",
+        "Allen_tail_of_hippocampus_L",
+        "Allen_long_insular_gyri_L",
+        "Allen_short_insular_gyri_L",
+        "Allen_limen_insula_L",
+        "Allen_pretectal_region_L",
+        "Allen_substantia_nigra_L",
+        "Allen_superior_colliculus_L",
+        "Allen_cerebral_peduncle_crus_cerebri_L",
+        "Allen_superior_cerebellar_peduncle_brachium_conjunctivum_L",
+        "Allen_cerebral_aqueduct_L",
+        "Allen_paravermis_of_cerebellum_L",
+        "Allen_lateral_hemisphere_of_cerebellum_L",
+        "Allen_basilar_part_of_pons_L",
+        "Allen_pontine_tegmentum_L",
+        "Allen_pyramidal_part_of_medulla_oblongata_L",
+        "Allen_tegmentum_of_medulla_oblongata_L",
+        "Allen_inferior_olive_L",
+        "Allen_middle_cerebellar_peduncle_L",
+        "Allen_fourth_ventricle_L",
+        "Allen_central_canal_of_medulla_oblongata_L",
+        "Allen_midline_nuclear_complex_L",
+        "Allen_lateral_olfactory_gyrus_L",
+        "Allen_parietal_operculum_L",
+        "Allen_optic_radiation_L",
+        "Allen_posteroventral_putamen_L",
+        "Allen_atrium_of_lateral_ventricle_L",
+        "Allen_paracingulate_gyrus_L",
+        "Allen_rostral_gyrus_L",
+        "Allen_frontomarginal_gyrus_L",
+        "Allen_frontal_pole_L",
+        "Allen_inferior_cerebellar_peduncle_L",
+        "Allen_perirhinal_gyrus_rostral_part_of_FuGt_L",
+        "Allen_olfactory_bulb_R",
+        "Allen_anterior_olfactory_nucleus_R",
+        "Allen_piriform_region_R",
+        "Allen_frontal_agranular_insular_cortex_area_Fl_R",
+        "Allen_temporal_agranular_insular_cortex_area_Tl_R",
+        "Allen_head_of_caudate_R",
+        "Allen_body_of_caudate_R",
+        "Allen_tail_of_caudate_R",
+        "Allen_putamen_R",
+        "Allen_nucleus_accumbens_R",
+        "Allen_external_segment_of_globus_pallidus_R",
+        "Allen_internal_segment_of_globus_pallidus_R",
+        "Allen_claustrum_R",
+        "Allen_basal_forebrain_R",
+        "Allen_septal_nuclei_R",
+        "Allen_amygdaloid_complex_R",
+        "Allen_anterior_amygdaloid_area_R",
+        "Allen_central_nuclear_group_R",
+        "Allen_lateral_nucleus_R",
+        "Allen_basolateral_nucleus_basal_nucleus_R",
+        "Allen_basomedial_nucleus_accessory_basal_nucleus_R",
+        "Allen_anterior_cortical_nucleus_R",
+        "Allen_posterior_cortical_nucleus_R",
+        "Allen_medial_nucleus_R",
+        "Allen_amygdalohippocampal_area_R",
+        "Allen_bed_nucleus_of_stria_terminalis_R",
+        "Allen_thalamus_R",
+        "Allen_anterior_nuclear_complex_of_thalamus_R",
+        "Allen_lateral_dorsal_nucleus_of_thalamus_R",
+        "Allen_mediodorsal_nucleus_of_thalamus_R",
+        "Allen_reuniens_nucleus_medioventral_nucleus_of_thalamus_R",
+        "Allen_lateral_posterior_nucleus_of_thalamus_R",
+        "Allen_pulvinar_of_thalamus_R",
+        "Allen_ventral_anterior_nucleus_of_thalamus_R",
+        "Allen_ventral_lateral_nucleus_of_thalamus_R",
+        "Allen_ventral_posterior_lateral_nucleus_R",
+        "Allen_ventral_posterior_medial_nucleus_R",
+        "Allen_dorsal_lateral_geniculate_nucleus_R",
+        "Allen_medial_geniculate_nuclei_R",
+        "Allen_centromedian_nucleus_of_thalamus_R",
+        "Allen_parafascicular_nucleus_of_thalamus_R",
+        "Allen_habenular_nuclei_R",
+        "Allen_pineal_body_R",
+        "Allen_zona_incerta_R",
+        "Allen_supraoptic_region_of_HTH_R",
+        "Allen_white_matter_of_forebrain_R",
+        "Allen_anterior_commissure_R",
+        "Allen_corpus_callosum_R",
+        "Allen_fornix_R",
+        "Allen_mammillothalamic_tract_R",
+        "Allen_optic_tract_R",
+        "Allen_anterior_horn_of_lateral_ventricle_R",
+        "Allen_body_of_lateral_ventricle_R",
+        "Allen_posterior_horn_of_lateral_ventricle_R",
+        "Allen_inferior_horn_of_lateral_ventricle_R",
+        "Allen_third_ventricle_R",
+        "Allen_cerebellar_vermis_R",
+        "Allen_cerebellar_deep_nuclei_R",
+        "Allen_white_matter_of_hindbrain_R",
+        "Allen_olfactory_tract_R",
+        "Allen_precentral_gyrus_R",
+        "Allen_superior_frontal_gyrus_R",
+        "Allen_middle_frontal_gyrus_R",
+        "Allen_inferior_frontal_gyrus_triangular_part_R",
+        "Allen_inferior_frontal_gyrus_opercular_part_R",
+        "Allen_gyrus_rectus_straight_gyrus_R",
+        "Allen_medial_orbital_gyrus_R",
+        "Allen_anterior_intermediate_orbital_gyrus_R",
+        "Allen_posterior_intermediate_orbital_gyrus_R",
+        "Allen_lateral_orbital_gyrus_R",
+        "Allen_paracentral_lobule_rostral_part_R",
+        "Allen_frontal_operculum_R",
+        "Allen_postcentral_gyrus_R",
+        "Allen_supraparietal_lobule_R",
+        "Allen_supramarginal_gyrus_R",
+        "Allen_angular_gyrus_R",
+        "Allen_precuneus_R",
+        "Allen_paracentral_lobule_caudal_part_R",
+        "Allen_superior_temporal_gyrus_R",
+        "Allen_middle_temporal_gyrus_R",
+        "Allen_inferior_temporal_gyrus_R",
+        "Allen_occipitotemporal_fusiform_gyrus_temporal_part_R",
+        "Allen_transverse_temporal_gyrus_Heschls_gyrus_R",
+        "Allen_planum_temporale_R",
+        "Allen_temporal_pole_R",
+        "Allen_planum_polare_R",
+        "Allen_occipital_pole_R",
+        "Allen_cuneus_R",
+        "Allen_lingual_gyrus_medial_occipitotemporal_gyrus_R",
+        "Allen_lateral_occipitotemporal_fusiform_gyrus_occipital_part_R",
+        "Allen_inferior_occipital_gyrus_R",
+        "Allen_superior_occipital_gyrus_R",
+        "Allen_cingulate_gyrus_rostral_anterior_part_R",
+        "Allen_cingulate_gyrus_caudal_posterior_part_R",
+        "Allen_ingulo_parahippocampal_isthmus_R",
+        "Allen_subcallosal_gyrus_parolfactory_gyrus_R",
+        "Allen_anterior_parahippocampal_gyrus_R",
+        "Allen_posterior_parahippocampal_gyrus_R",
+        "Allen_gyrus_ambiens_R",
+        "Allen_head_of_hippocampus_R",
+        "Allen_body_of_hippocampus_R",
+        "Allen_tail_of_hippocampus_R",
+        "Allen_long_insular_gyri_R",
+        "Allen_short_insular_gyri_R",
+        "Allen_limen_insula_R",
+        "Allen_pretectal_region_R",
+        "Allen_red_nucleus_R",
+        "Allen_substantia_nigra_R",
+        "Allen_superior_colliculus_R",
+        "Allen_inferior_colliculus_R",
+        "Allen_cerebral_peduncle_crus_cerebri_R",
+        "Allen_superior_cerebellar_peduncle_brachium_conjunctivum_R",
+        "Allen_cerebral_aqueduct_R",
+        "Allen_paravermis_of_cerebellum_R",
+        "Allen_lateral_hemisphere_of_cerebellum_R",
+        "Allen_basilar_part_of_pons_R",
+        "Allen_pontine_tegmentum_R",
+        "Allen_pyramidal_part_of_medulla_oblongata_R",
+        "Allen_tegmentum_of_medulla_oblongata_R",
+        "Allen_inferior_olive_R",
+        "Allen_inferior_cerebellar_peduncle_R",
+        "Allen_middle_cerebellar_peduncle_R",
+        "Allen_fourth_ventricle_R",
+        "Allen_central_canal_of_medulla_oblongata_R",
+        "Allen_midline_nuclear_complex_R",
+        "Allen_lateral_olfactory_gyrus_R",
+        "Allen_parietal_operculum_R",
+        "Allen_optic_radiation_R",
+        "Allen_posteroventral_putamen_R",
+        "Allen_atrium_of_lateral_ventricle_R",
+        "Allen_paracingulate_gyrus_R",
+        "Allen_rostral_gyrus_R",
+        "Allen_frontomarginal_gyrus_R",
+        "Allen_frontal_pole_R",
+        "Allen_perirhinal_gyrus_rostral_part_of_FuGt_R",
+        "Allen_hypothalamus_L",
+        "Allen_hypothalamus_R",
+        "Allen_subthalamic_nucleus_R",
+        "Allen_mammillary_region_of_HTH_R",
+        "Allen_midbrain_tegmentum_R",
+        "Allen_tuberal_region_of_HTH_R",
+        "Allen_preoptic_region_of_HTH_R",
+        "Allen_midbrain_tegmentum_L",
+        "Allen_red_nucleus_L",
+        "Allen_inferior_colliculus_L",
+        "Allen_mammillary_region_of_HTH_L",
+        "Allen_subthalamic_nucleus_L",
+        "VH_M_optic_chiasm"
+      ]
+    },
+    "brain-lod": {
+      "system": "neural",
+      "min": [
+        -0.06821044534444809,
+        0.7573466897010803,
+        -0.08467498421669006
+      ],
+      "max": [
+        0.067730613052845,
+        0.9025253057479858,
+        0.08201584964990616
+      ],
+      "center": [
+        -0.0002399161458015442,
+        0.8299359977245331,
+        -0.0013295672833919525
+      ],
+      "triangles": 29917,
+      "source": "Human Reference Atlas / HuBMAP",
+      "sourceFile": "Allen_M_Brain.glb",
+      "license": "CC BY 4.0",
+      "structures": 283,
+      "structureNames": [
+        "Allen_olfactory_bulb_L",
+        "Allen_anterior_olfactory_nucleus_L",
+        "Allen_piriform_region_L",
+        "Allen_frontal_agranular_insular_cortex_area_Fl_L",
+        "Allen_temporal_agranular_insular_cortex_area_Tl_L",
+        "Allen_head_of_caudate_L",
+        "Allen_body_of_caudate_L",
+        "Allen_tail_of_caudate_L",
+        "Allen_putamen_L",
+        "Allen_nucleus_accumbens_L",
+        "Allen_external_segment_of_globus_pallidus_L",
+        "Allen_internal_segment_of_globus_pallidus_L",
+        "Allen_claustrum_L",
+        "Allen_basal_forebrain_L",
+        "Allen_septal_nuclei_L",
+        "Allen_amygdaloid_complex_L",
+        "Allen_anterior_amygdaloid_area_L",
+        "Allen_central_nuclear_group_L",
+        "Allen_lateral_nucleus_L",
+        "Allen_basolateral_nucleus_basal_nucleus_L",
+        "Allen_basomedial_nucleus_accessory_basal_nucleus_L",
+        "Allen_anterior_cortical_nucleus_L",
+        "Allen_posterior_cortical_nucleus_L",
+        "Allen_medial_nucleus_L",
+        "Allen_amygdalohippocampal_area_L",
+        "Allen_bed_nucleus_of_stria_terminalis_L",
+        "Allen_thalamus_L",
+        "Allen_anterior_nuclear_complex_of_thalamus_L",
+        "Allen_lateral_dorsal_nucleus_of_thalamus_L",
+        "Allen_mediodorsal_nucleus_of_thalamus_L",
+        "Allen_reuniens_nucleus_medioventral_nucleus_of_thalamus_L",
+        "Allen_lateral_posterior_nucleus_of_thalamus_L",
+        "Allen_pulvinar_of_thalamus_L",
+        "Allen_ventral_anterior_nucleus_of_thalamus_L",
+        "Allen_ventral_lateral_nucleus_of_thalamus_L",
+        "Allen_ventral_posterior_lateral_nucleus_L",
+        "Allen_ventral_posterior_medial_nucleus_L",
+        "Allen_dorsal_lateral_geniculate_nucleus_L",
+        "Allen_medial_geniculate_nuclei_L",
+        "Allen_centromedian_nucleus_of_thalamus_L",
+        "Allen_parafascicular_nucleus_of_thalamus_L",
+        "Allen_habenular_nuclei_L",
+        "Allen_pineal_body_L",
+        "Allen_zona_incerta_L",
+        "Allen_supraoptic_region_of_HTH_L",
+        "Allen_preoptic_region_of_HTH_L",
+        "Allen_tuberal_region_of_HTH_L",
+        "Allen_white_matter_of_forebrain_L",
+        "Allen_anterior_commissure_L",
+        "Allen_corpus_callosum_L",
+        "Allen_fornix_L",
+        "Allen_mammillothalamic_tract_L",
+        "Allen_optic_tract_L",
+        "Allen_anterior_horn_of_lateral_ventricle_L",
+        "Allen_body_of_lateral_ventricle_L",
+        "Allen_posterior_horn_of_lateral_ventricle_L",
+        "Allen_inferior_horn_of_lateral_ventricle_L",
+        "Allen_third_ventricle_L",
+        "Allen_cerebellar_vermis_L",
+        "Allen_cerebellar_deep_nuclei_L",
+        "Allen_white_matter_of_hindbrain_L",
+        "Allen_olfactory_tract_L",
+        "Allen_precentral_gyrus_L",
+        "Allen_superior_frontal_gyrus_L",
+        "Allen_middle_frontal_gyrus_L",
+        "Allen_inferior_frontal_gyrus_triangular_part_L",
+        "Allen_inferior_frontal_gyrus_opercular_part_L",
+        "Allen_gyrus_rectus_straight_gyrus_L",
+        "Allen_medial_orbital_gyrus_L",
+        "Allen_anterior_intermediate_orbital_gyrus_L",
+        "Allen_posterior_intermediate_orbital_gyrus_L",
+        "Allen_lateral_orbital_gyrus_L",
+        "Allen_paracentral_lobule_rostral_part_L",
+        "Allen_frontal_operculum_L",
+        "Allen_postcentral_gyrus_L",
+        "Allen_supraparietal_lobule_L",
+        "Allen_supramarginal_gyrus_L",
+        "Allen_angular_gyrus_L",
+        "Allen_precuneus_L",
+        "Allen_paracentral_lobule_caudal_part_L",
+        "Allen_superior_temporal_gyrus_L",
+        "Allen_middle_temporal_gyrus_L",
+        "Allen_inferior_temporal_gyrus_L",
+        "Allen_occipitotemporal_fusiform_gyrus_temporal_part_L",
+        "Allen_transverse_temporal_gyrus_Heschls_gyrus_L",
+        "Allen_planum_temporale_L",
+        "Allen_temporal_pole_L",
+        "Allen_planum_polare_L",
+        "Allen_occipital_pole_L",
+        "Allen_cuneus_L",
+        "Allen_lingual_gyrus_medial_occipitotemporal_gyrus_L",
+        "Allen_lateral_occipitotemporal_fusiform_gyrus_occipital_part_L",
+        "Allen_inferior_occipital_gyrus_L",
+        "Allen_superior_occipital_gyrus_L",
+        "Allen_cingulate_gyrus_rostral_anterior_part_L",
+        "Allen_cingulate_gyrus_caudal_posterior_part_L",
+        "Allen_ingulo_parahippocampal_isthmus_L",
+        "Allen_subcallosal_gyrus_parolfactory_gyrus_L",
+        "Allen_anterior_parahippocampal_gyrus_L",
+        "Allen_posterior_parahippocampal_gyrus_L",
+        "Allen_gyrus_ambiens_L",
+        "Allen_head_of_hippocampus_L",
+        "Allen_body_of_hippocampus_L",
+        "Allen_tail_of_hippocampus_L",
+        "Allen_long_insular_gyri_L",
+        "Allen_short_insular_gyri_L",
+        "Allen_limen_insula_L",
+        "Allen_pretectal_region_L",
+        "Allen_substantia_nigra_L",
+        "Allen_superior_colliculus_L",
+        "Allen_cerebral_peduncle_crus_cerebri_L",
+        "Allen_superior_cerebellar_peduncle_brachium_conjunctivum_L",
+        "Allen_cerebral_aqueduct_L",
+        "Allen_paravermis_of_cerebellum_L",
+        "Allen_lateral_hemisphere_of_cerebellum_L",
+        "Allen_basilar_part_of_pons_L",
+        "Allen_pontine_tegmentum_L",
+        "Allen_pyramidal_part_of_medulla_oblongata_L",
+        "Allen_tegmentum_of_medulla_oblongata_L",
+        "Allen_inferior_olive_L",
+        "Allen_middle_cerebellar_peduncle_L",
+        "Allen_fourth_ventricle_L",
+        "Allen_central_canal_of_medulla_oblongata_L",
+        "Allen_midline_nuclear_complex_L",
+        "Allen_lateral_olfactory_gyrus_L",
+        "Allen_parietal_operculum_L",
+        "Allen_optic_radiation_L",
+        "Allen_posteroventral_putamen_L",
+        "Allen_atrium_of_lateral_ventricle_L",
+        "Allen_paracingulate_gyrus_L",
+        "Allen_rostral_gyrus_L",
+        "Allen_frontomarginal_gyrus_L",
+        "Allen_frontal_pole_L",
+        "Allen_inferior_cerebellar_peduncle_L",
+        "Allen_perirhinal_gyrus_rostral_part_of_FuGt_L",
+        "Allen_olfactory_bulb_R",
+        "Allen_anterior_olfactory_nucleus_R",
+        "Allen_piriform_region_R",
+        "Allen_frontal_agranular_insular_cortex_area_Fl_R",
+        "Allen_temporal_agranular_insular_cortex_area_Tl_R",
+        "Allen_head_of_caudate_R",
+        "Allen_body_of_caudate_R",
+        "Allen_tail_of_caudate_R",
+        "Allen_putamen_R",
+        "Allen_nucleus_accumbens_R",
+        "Allen_external_segment_of_globus_pallidus_R",
+        "Allen_internal_segment_of_globus_pallidus_R",
+        "Allen_claustrum_R",
+        "Allen_basal_forebrain_R",
+        "Allen_septal_nuclei_R",
+        "Allen_amygdaloid_complex_R",
+        "Allen_anterior_amygdaloid_area_R",
+        "Allen_central_nuclear_group_R",
+        "Allen_lateral_nucleus_R",
+        "Allen_basolateral_nucleus_basal_nucleus_R",
+        "Allen_basomedial_nucleus_accessory_basal_nucleus_R",
+        "Allen_anterior_cortical_nucleus_R",
+        "Allen_posterior_cortical_nucleus_R",
+        "Allen_medial_nucleus_R",
+        "Allen_amygdalohippocampal_area_R",
+        "Allen_bed_nucleus_of_stria_terminalis_R",
+        "Allen_thalamus_R",
+        "Allen_anterior_nuclear_complex_of_thalamus_R",
+        "Allen_lateral_dorsal_nucleus_of_thalamus_R",
+        "Allen_mediodorsal_nucleus_of_thalamus_R",
+        "Allen_reuniens_nucleus_medioventral_nucleus_of_thalamus_R",
+        "Allen_lateral_posterior_nucleus_of_thalamus_R",
+        "Allen_pulvinar_of_thalamus_R",
+        "Allen_ventral_anterior_nucleus_of_thalamus_R",
+        "Allen_ventral_lateral_nucleus_of_thalamus_R",
+        "Allen_ventral_posterior_lateral_nucleus_R",
+        "Allen_ventral_posterior_medial_nucleus_R",
+        "Allen_dorsal_lateral_geniculate_nucleus_R",
+        "Allen_medial_geniculate_nuclei_R",
+        "Allen_centromedian_nucleus_of_thalamus_R",
+        "Allen_parafascicular_nucleus_of_thalamus_R",
+        "Allen_habenular_nuclei_R",
+        "Allen_pineal_body_R",
+        "Allen_zona_incerta_R",
+        "Allen_supraoptic_region_of_HTH_R",
+        "Allen_white_matter_of_forebrain_R",
+        "Allen_anterior_commissure_R",
+        "Allen_corpus_callosum_R",
+        "Allen_fornix_R",
+        "Allen_mammillothalamic_tract_R",
+        "Allen_optic_tract_R",
+        "Allen_anterior_horn_of_lateral_ventricle_R",
+        "Allen_body_of_lateral_ventricle_R",
+        "Allen_posterior_horn_of_lateral_ventricle_R",
+        "Allen_inferior_horn_of_lateral_ventricle_R",
+        "Allen_third_ventricle_R",
+        "Allen_cerebellar_vermis_R",
+        "Allen_cerebellar_deep_nuclei_R",
+        "Allen_white_matter_of_hindbrain_R",
+        "Allen_olfactory_tract_R",
+        "Allen_precentral_gyrus_R",
+        "Allen_superior_frontal_gyrus_R",
+        "Allen_middle_frontal_gyrus_R",
+        "Allen_inferior_frontal_gyrus_triangular_part_R",
+        "Allen_inferior_frontal_gyrus_opercular_part_R",
+        "Allen_gyrus_rectus_straight_gyrus_R",
+        "Allen_medial_orbital_gyrus_R",
+        "Allen_anterior_intermediate_orbital_gyrus_R",
+        "Allen_posterior_intermediate_orbital_gyrus_R",
+        "Allen_lateral_orbital_gyrus_R",
+        "Allen_paracentral_lobule_rostral_part_R",
+        "Allen_frontal_operculum_R",
+        "Allen_postcentral_gyrus_R",
+        "Allen_supraparietal_lobule_R",
+        "Allen_supramarginal_gyrus_R",
+        "Allen_angular_gyrus_R",
+        "Allen_precuneus_R",
+        "Allen_paracentral_lobule_caudal_part_R",
+        "Allen_superior_temporal_gyrus_R",
+        "Allen_middle_temporal_gyrus_R",
+        "Allen_inferior_temporal_gyrus_R",
+        "Allen_occipitotemporal_fusiform_gyrus_temporal_part_R",
+        "Allen_transverse_temporal_gyrus_Heschls_gyrus_R",
+        "Allen_planum_temporale_R",
+        "Allen_temporal_pole_R",
+        "Allen_planum_polare_R",
+        "Allen_occipital_pole_R",
+        "Allen_cuneus_R",
+        "Allen_lingual_gyrus_medial_occipitotemporal_gyrus_R",
+        "Allen_lateral_occipitotemporal_fusiform_gyrus_occipital_part_R",
+        "Allen_inferior_occipital_gyrus_R",
+        "Allen_superior_occipital_gyrus_R",
+        "Allen_cingulate_gyrus_rostral_anterior_part_R",
+        "Allen_cingulate_gyrus_caudal_posterior_part_R",
+        "Allen_ingulo_parahippocampal_isthmus_R",
+        "Allen_subcallosal_gyrus_parolfactory_gyrus_R",
+        "Allen_anterior_parahippocampal_gyrus_R",
+        "Allen_posterior_parahippocampal_gyrus_R",
+        "Allen_gyrus_ambiens_R",
+        "Allen_head_of_hippocampus_R",
+        "Allen_body_of_hippocampus_R",
+        "Allen_tail_of_hippocampus_R",
+        "Allen_long_insular_gyri_R",
+        "Allen_short_insular_gyri_R",
+        "Allen_limen_insula_R",
+        "Allen_pretectal_region_R",
+        "Allen_red_nucleus_R",
+        "Allen_substantia_nigra_R",
+        "Allen_superior_colliculus_R",
+        "Allen_inferior_colliculus_R",
+        "Allen_cerebral_peduncle_crus_cerebri_R",
+        "Allen_superior_cerebellar_peduncle_brachium_conjunctivum_R",
+        "Allen_cerebral_aqueduct_R",
+        "Allen_paravermis_of_cerebellum_R",
+        "Allen_lateral_hemisphere_of_cerebellum_R",
+        "Allen_basilar_part_of_pons_R",
+        "Allen_pontine_tegmentum_R",
+        "Allen_pyramidal_part_of_medulla_oblongata_R",
+        "Allen_tegmentum_of_medulla_oblongata_R",
+        "Allen_inferior_olive_R",
+        "Allen_inferior_cerebellar_peduncle_R",
+        "Allen_middle_cerebellar_peduncle_R",
+        "Allen_fourth_ventricle_R",
+        "Allen_central_canal_of_medulla_oblongata_R",
+        "Allen_midline_nuclear_complex_R",
+        "Allen_lateral_olfactory_gyrus_R",
+        "Allen_parietal_operculum_R",
+        "Allen_optic_radiation_R",
+        "Allen_posteroventral_putamen_R",
+        "Allen_atrium_of_lateral_ventricle_R",
+        "Allen_paracingulate_gyrus_R",
+        "Allen_rostral_gyrus_R",
+        "Allen_frontomarginal_gyrus_R",
+        "Allen_frontal_pole_R",
+        "Allen_perirhinal_gyrus_rostral_part_of_FuGt_R",
+        "Allen_hypothalamus_L",
+        "Allen_hypothalamus_R",
+        "Allen_subthalamic_nucleus_R",
+        "Allen_mammillary_region_of_HTH_R",
+        "Allen_midbrain_tegmentum_R",
+        "Allen_tuberal_region_of_HTH_R",
+        "Allen_preoptic_region_of_HTH_R",
+        "Allen_midbrain_tegmentum_L",
+        "Allen_red_nucleus_L",
+        "Allen_inferior_colliculus_L",
+        "Allen_mammillary_region_of_HTH_L",
+        "Allen_subthalamic_nucleus_L",
+        "VH_M_optic_chiasm"
+      ],
+      "displayOf": "brain"
+    },
+    "spinal-cord": {
+      "system": "neural",
+      "min": [
+        -0.013561515137553215,
+        0.2844996154308319,
+        -0.0815236046910286
+      ],
+      "max": [
+        0.007147521711885929,
+        0.7496781945228577,
+        -0.0018885802710428834
+      ],
+      "center": [
+        -0.003206996712833643,
+        0.5170889049768448,
+        -0.04170609248103574
+      ],
+      "triangles": 9844,
+      "source": "Human Reference Atlas / HuBMAP",
+      "sourceFile": "VH_M_Spinal_Cord.glb",
+      "license": "CC BY 4.0",
+      "structures": 30,
+      "structureNames": [
+        "VH_M_C1_segment_of_cervical_spinal_cord",
+        "VH_M_C2_segment_of_cervical_spinal_cord",
+        "VH_M_C3_segment_of_cervical_spinal_cord",
+        "VH_M_C4_segment_of_cervical_spinal_cord",
+        "VH_M_C5_segment_of_cervical_spinal_cord",
+        "VH_M_C6_segment_of_cervical_spinal_cord",
+        "VH_M_C7_segment_of_cervical_spinal_cord",
+        "VH_M_C8_segment_of_cervical_spinal_cord",
+        "VH_M_first_thoracic_spinal_cord_segment",
+        "VH_M_second_thoracic_spinal_cord_segment",
+        "VH_M_third_thoracic_spinal_cord_segment",
+        "VH_M_fourth_thoracic_spinal_cord_segment",
+        "VH_M_fifth_thoracic_spinal_cord_segment",
+        "VH_M_sixth_thoracic_spinal_cord_segment",
+        "VH_M_seventh_thoracic_spinal_cord_segment",
+        "VH_M_eighth_thoracic_spinal_cord_segment",
+        "VH_M_ninth_thoracic_spinal_cord_segment",
+        "VH_M_tenth_thoracic_spinal_cord_segment",
+        "VH_M_eleventh_thoracic_spinal_cord_segment",
+        "VH_M_twelfth_thoracic_spinal_cord_segment",
+        "VH_M_first_lumbar_spinal_cord_segment",
+        "VH_M_second_lumbar_spinal_cord_segment",
+        "VH_M_third_lumbar_spinal_cord_segment",
+        "VH_M_fourth_lumbar_spinal_cord_segment",
+        "VH_M_fifth_lumbar_spinal_cord_segment",
+        "VH_M_first_sacral_spinal_cord_segment",
+        "VH_M_second_sacral_spinal_cord_segment",
+        "VH_M_third_sacral_spinal_cord_segment",
+        "VH_M_fourth_sacral_spinal_cord_segment",
+        "VH_M_fifth_sacral_spinal_cord_segment"
+      ]
+    },
+    "spinal-cord-lod": {
+      "system": "neural",
+      "min": [
+        -0.013561515137553215,
+        0.28452539443969727,
+        -0.0815236046910286
+      ],
+      "max": [
+        0.007147521711885929,
+        0.7496781945228577,
+        -0.0018885802710428834
+      ],
+      "center": [
+        -0.003206996712833643,
+        0.5171017944812775,
+        -0.04170609248103574
+      ],
+      "triangles": 4000,
+      "source": "Human Reference Atlas / HuBMAP",
+      "sourceFile": "VH_M_Spinal_Cord.glb",
+      "license": "CC BY 4.0",
+      "structures": 30,
+      "structureNames": [
+        "VH_M_C1_segment_of_cervical_spinal_cord",
+        "VH_M_C2_segment_of_cervical_spinal_cord",
+        "VH_M_C3_segment_of_cervical_spinal_cord",
+        "VH_M_C4_segment_of_cervical_spinal_cord",
+        "VH_M_C5_segment_of_cervical_spinal_cord",
+        "VH_M_C6_segment_of_cervical_spinal_cord",
+        "VH_M_C7_segment_of_cervical_spinal_cord",
+        "VH_M_C8_segment_of_cervical_spinal_cord",
+        "VH_M_first_thoracic_spinal_cord_segment",
+        "VH_M_second_thoracic_spinal_cord_segment",
+        "VH_M_third_thoracic_spinal_cord_segment",
+        "VH_M_fourth_thoracic_spinal_cord_segment",
+        "VH_M_fifth_thoracic_spinal_cord_segment",
+        "VH_M_sixth_thoracic_spinal_cord_segment",
+        "VH_M_seventh_thoracic_spinal_cord_segment",
+        "VH_M_eighth_thoracic_spinal_cord_segment",
+        "VH_M_ninth_thoracic_spinal_cord_segment",
+        "VH_M_tenth_thoracic_spinal_cord_segment",
+        "VH_M_eleventh_thoracic_spinal_cord_segment",
+        "VH_M_twelfth_thoracic_spinal_cord_segment",
+        "VH_M_first_lumbar_spinal_cord_segment",
+        "VH_M_second_lumbar_spinal_cord_segment",
+        "VH_M_third_lumbar_spinal_cord_segment",
+        "VH_M_fourth_lumbar_spinal_cord_segment",
+        "VH_M_fifth_lumbar_spinal_cord_segment",
+        "VH_M_first_sacral_spinal_cord_segment",
+        "VH_M_second_sacral_spinal_cord_segment",
+        "VH_M_third_sacral_spinal_cord_segment",
+        "VH_M_fourth_sacral_spinal_cord_segment",
+        "VH_M_fifth_sacral_spinal_cord_segment"
+      ],
+      "displayOf": "spinal-cord"
+    },
+    "skeleton": {
+      "system": "skeletal",
+      "min": [
+        -0.35213232040405273,
+        -0.8924999833106995,
+        -0.1187095195055008
+      ],
+      "max": [
+        0.3521324098110199,
+        0.8924890756607056,
+        0.1444920301437378
+      ],
+      "center": [
+        4.470348358154297e-8,
+        -0.000005453824996948242,
+        0.0128912553191185
+      ],
+      "triangles": 230548,
+      "source": "Z-Anatomy",
+      "license": "CC BY-SA 4.0",
+      "structures": 240
+    },
+    "skeleton-lod": {
+      "system": "skeletal",
+      "min": [
+        -0.35213232040405273,
+        -0.8924999833106995,
+        -0.11863604187965393
+      ],
+      "max": [
+        0.3521324098110199,
+        0.8924890756607056,
+        0.1444920301437378
+      ],
+      "center": [
+        4.470348358154297e-8,
+        -0.000005453824996948242,
+        0.012927994132041931
+      ],
+      "triangles": 84975,
+      "source": "Z-Anatomy",
+      "license": "CC BY-SA 4.0",
+      "structures": 240,
+      "displayOf": "skeleton"
+    },
+    "skeleton-joints": {
+      "system": "skeletal",
+      "min": [
+        -0.16683727502822876,
+        -0.4610470235347748,
+        -0.10627594590187073
+      ],
+      "max": [
+        0.16683733463287354,
+        0.7621532678604126,
+        0.05862472206354141
+      ],
+      "center": [
+        2.9802322387695312e-8,
+        0.1505531221628189,
+        -0.023825611919164658
+      ],
+      "triangles": 29875,
+      "source": "Z-Anatomy",
+      "license": "CC BY-SA 4.0",
+      "structures": 78
+    },
+    "skeleton-joints-lod": {
+      "system": "skeletal",
+      "min": [
+        -0.16682292520999908,
+        -0.4608215391635895,
+        -0.10627594590187073
+      ],
+      "max": [
+        0.16682298481464386,
+        0.7621532678604126,
+        0.05862472206354141
+      ],
+      "center": [
+        2.9802322387695312e-8,
+        0.15066586434841156,
+        -0.023825611919164658
+      ],
+      "triangles": 6998,
+      "source": "Z-Anatomy",
+      "license": "CC BY-SA 4.0",
+      "structures": 78,
+      "displayOf": "skeleton-joints"
+    },
+    "body-male": {
+      "system": "surface",
+      "min": [
+        -0.3553032875061035,
+        -0.9024171829223633,
+        -0.15774226188659668
+      ],
+      "max": [
+        0.3553032875061035,
+        0.9136896133422852,
+        0.15661907196044922
+      ],
+      "center": [
+        0,
+        0.0056362152099609375,
+        -0.0005615949630737305
+      ],
+      "triangles": 40000,
+      "source": "Human Reference Atlas / HuBMAP",
+      "sourceFile": "VH_M_Skin.glb",
+      "license": "CC BY 4.0",
+      "neutralPelvis": true,
+      "closedSurface": true,
+      "transformation": "Reference skin fitted to the selected skeletal frame with articulated hand surfaces, a flat abdomen and a neutral pelvis. The male chest uses a broad pectoral contour above a tapered abdomen."
+    },
+    "body-male-lod": {
+      "system": "surface",
+      "min": [
+        -0.3538980484008789,
+        -0.9031152725219727,
+        -0.15846467018127441
+      ],
+      "max": [
+        0.3548307418823242,
+        0.9132204055786133,
+        0.15739703178405762
+      ],
+      "center": [
+        0.00046634674072265625,
+        0.0050525665283203125,
+        -0.0005338191986083984
+      ],
+      "triangles": 16000,
+      "source": "Human Reference Atlas / HuBMAP",
+      "sourceFile": "VH_M_Skin.glb",
+      "license": "CC BY 4.0",
+      "neutralPelvis": true,
+      "closedSurface": true,
+      "transformation": "Reference skin aligned to intact skeleton with BodyParts3D hand surfaces, a flattened abdomen and a neutral pelvis.",
+      "displayOf": "body-male"
+    },
+    "body-female": {
+      "system": "surface",
+      "min": [
+        -0.358457088470459,
+        -0.905674934387207,
+        -0.17421388626098633
+      ],
+      "max": [
+        0.35762453079223633,
+        0.9140005111694336,
+        0.19021296501159668
+      ],
+      "center": [
+        -0.0004162788391113281,
+        0.004162788391113281,
+        0.007999539375305176
+      ],
+      "triangles": 95000,
+      "source": "Human Reference Atlas / HuBMAP",
+      "sourceFile": "VH_F_Skin.glb",
+      "license": "CC BY 4.0",
+      "neutralPelvis": true,
+      "closedSurface": true,
+      "transformation": "Reference skin fitted to the selected skeletal frame with articulated hand surfaces, a flat abdomen and a neutral pelvis. The shoulder girdle and skin are fitted to a petite frame with a tapered waist, a rounded hip line and a softly defined chest contour."
+    },
+    "body-female-lod": {
+      "system": "surface",
+      "min": [
+        -0.35324954986572266,
+        -0.9043865203857422,
+        -0.17504596710205078
+      ],
+      "max": [
+        0.35762453079223633,
+        0.9140806198120117,
+        0.19026875495910645
+      ],
+      "center": [
+        0.002187490463256836,
+        0.004847049713134766,
+        0.007611393928527832
+      ],
+      "triangles": 16000,
+      "source": "Human Reference Atlas / HuBMAP",
+      "sourceFile": "VH_F_Skin.glb",
+      "license": "CC BY 4.0",
+      "neutralPelvis": true,
+      "closedSurface": true,
+      "transformation": "Reference skin aligned to intact skeleton with BodyParts3D hand surfaces, a flattened abdomen and a neutral pelvis.",
+      "displayOf": "body-female"
+    },
+    "reference-female-skeleton": {
+      "system": "skeletal",
+      "source": "BoneHub Visible Human Female and Z-Anatomy",
+      "license": "CC BY-SA 4.0",
+      "min": [
+        -0.35213232040405273,
+        -0.8924999833106995,
+        -0.11647017012910595
+      ],
+      "max": [
+        0.3521324098110199,
+        0.8839550869161312,
+        0.1444920301437378
+      ],
+      "center": [
+        4.470348358154297e-8,
+        -0.004272448197284118,
+        0.014010930007315923
+      ],
+      "triangles": 194088
+    },
+    "reference-female-skeleton-lod": {
+      "system": "skeletal",
+      "source": "BoneHub Visible Human Female and Z-Anatomy",
+      "license": "CC BY-SA 4.0",
+      "min": [
+        -0.35142708373046583,
+        -0.8927557140569407,
+        -0.11669203863791805
+      ],
+      "max": [
+        0.351427162115598,
+        0.8843998222706164,
+        0.14432800217657932
+      ],
+      "center": [
+        3.9192566081425184e-8,
+        -0.004177945893162116,
+        0.013817981769330634
+      ],
+      "triangles": 68000
+    },
+    "reference-female-skeleton-joints": {
+      "system": "skeletal",
+      "source": "BoneHub Visible Human Female and Z-Anatomy",
+      "license": "CC BY-SA 4.0",
+      "min": [
+        -0.13880861282348633,
+        -0.4610470235347748,
+        -0.10627594590187073
+      ],
+      "max": [
+        0.13880866241455078,
+        0.7621532678604126,
+        0.05862472206354141
+      ],
+      "center": [
+        2.479553222467512e-8,
+        0.1505531221628189,
+        -0.023825611919164658
+      ],
+      "triangles": 29875
+    }
+  },
+  "quality": {
+    "simplification": "Bounded quadric error with locked borders for bones and organs; separate display LODs",
+    "organErrorMetres": 0.0002,
+    "boneErrorMetres": 0.0003,
+    "displayLodErrorMetres": 0.0009,
+    "brainDisplayLodErrorMetres": 0.0015,
+    "mannequinVoxelPitchMetres": 0.003,
+    "compressionPositionErrorMetres": 0.0001
+  }
+}

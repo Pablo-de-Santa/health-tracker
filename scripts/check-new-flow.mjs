@@ -1,0 +1,60 @@
+import { chromium } from 'playwright';
+import assert from 'node:assert/strict';
+import { mkdir,writeFile } from 'node:fs/promises';
+await mkdir('artifacts',{recursive:true});
+const browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true,args:['--enable-unsafe-swiftshader','--disable-gpu-sandbox']});
+const page=await browser.newPage({viewport:{width:1440,height:1000}});const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});const checks=[];
+const check=(condition,label)=>{assert.ok(condition,label);checks.push(label);console.log('PASS',label);};
+try {
+ await page.goto('http://127.0.0.1:4300');await page.locator('[data-ready="true"]').waitFor({timeout:30000});await page.waitForTimeout(500);
+ check(!/demo|illustrative/i.test(await page.locator('body').innerText()),'Dashboard has no demo or illustrative labels');
+ check(await page.locator('.label-status').count()===6,'Every overview result shows its range assessment');
+ await page.mouse.move(600,500);await page.mouse.wheel(0,120);await page.waitForTimeout(650);
+ check(await page.evaluate(()=>scrollY>70),'Gentle snapping allows a small scroll gesture to leave a section');
+ await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));await page.waitForTimeout(400);
+ await page.mouse.move(940,700);await page.mouse.down();await page.mouse.move(1120,950,{steps:20});
+ const rotation=await page.evaluate(()=>{const c=ng.getComponent(document.querySelector('app-anatomy-viewer'));return{x:c.rig.rotation.x,y:c.rig.rotation.y};});
+ check(rotation.x>1&&rotation.y>1,'Dragging turns the model vertically and horizontally');
+ await page.mouse.up();
+ await page.waitForFunction(()=>{const c=ng.getComponent(document.querySelector('app-anatomy-viewer'));return Math.abs(c.rig.rotation.x)+Math.abs(c.rig.rotation.y)<.001;});
+ check(true,'Release returns the model to its starting pose');
+ await page.evaluate(()=>window.scrollTo({top:450,behavior:'instant'}));await page.waitForTimeout(800);
+ const centered=await page.evaluate(()=>{const c=ng.getComponent(document.querySelector('app-anatomy-viewer'));return{x:c.rig.rotation.x,y:c.rig.rotation.y,locked:c.rotationLocked(),scroll:scrollY};});
+ check(centered.locked&&Math.abs(centered.x)+Math.abs(centered.y)<.001,'Scrolling returns the body to front and locks dragging');
+ await page.mouse.move(940,700);await page.mouse.down();await page.mouse.move(1120,850,{steps:10});await page.mouse.up();
+ check(await page.evaluate(()=>{const c=ng.getComponent(document.querySelector('app-anatomy-viewer'));return Math.abs(c.rig.rotation.x)+Math.abs(c.rig.rotation.y)<.001;}),'Dragging is disabled below the overview start');
+ await page.evaluate(()=>document.getElementById('discover').scrollIntoView({behavior:'instant'}));await page.waitForTimeout(900);
+ const before=await page.evaluate(()=>scrollY);await page.locator('.avatar').click();await page.waitForTimeout(350);
+ check(await page.locator('.profile-form input').first().evaluate(el=>getComputedStyle(el).outlineStyle==='none'),'Profile inputs have no duplicate inner focus outline');
+ await page.locator('.dialog-close').click();await page.locator('.mat-mdc-dialog-container').waitFor({state:'detached'});await page.waitForTimeout(400);
+ check(Math.abs(await page.evaluate(()=>scrollY)-before)<2,'Dialogs preserve the exact background scroll position');
+ await page.reload();await page.locator('[data-ready="true"]').waitFor();
+ check(await page.evaluate(()=>scrollY===0),'Reload starts at the top');
+ await page.locator('.anatomy-button').click();await page.locator('[data-system-choice]').first().waitFor();
+ check(await page.locator('[data-system-choice]').count()===12,'All twelve anatomy systems are available');
+ const ids=await page.locator('[data-system-choice]').evaluateAll(items=>items.map(item=>item.dataset.systemChoice));
+ await page.locator('[data-system-choice="muscular"]').click();await page.locator('.mat-mdc-dialog-container').waitFor({state:'detached'});
+ await page.waitForFunction(()=>!ng.getComponent(document.querySelector('app-anatomy-viewer')).extensionLoading(),{},{timeout:45000});await page.waitForTimeout(500);
+ check(await page.locator('.structure-search').count()===1,'Named muscles can be searched individually');await page.screenshot({path:'artifacts/system-muscular.png'});
+ for(const id of ids){
+  await page.locator('.anatomy-button').click();await page.locator(`[data-system-choice="${id}"]`).click();await page.locator('.mat-mdc-dialog-container').waitFor({state:'detached'});await page.waitForTimeout(500);
+  const measured=!['male-reproductive','female-reproductive'].includes(id);
+  check(await page.locator('.organ-inspector .inspector-reading').count()===(measured?1:0),`${id}: ${measured?'linked test result':'anatomy only'}`);
+  check(await page.evaluate(id=>{const c=ng.getComponent(document.querySelector('app-anatomy-viewer'));return c.focused()===id&&[...c.levels.values()].some(p=>p.high.visible&&p.high.material.opacity>.25||p.low?.visible&&p.low.material.opacity>.25);},id),`${id}: visible anatomy`);
+  if(['female-reproductive','cardio','neural','digestive'].includes(id))await page.screenshot({path:`artifacts/system-${id}.png`});
+ }
+ await page.locator('.anatomy-button').click();await page.locator('[data-system-choice="skeletal"]').click();await page.locator('.mat-mdc-dialog-container').waitFor({state:'detached'});await page.waitForTimeout(450);
+ await page.locator('.structure-search input').fill('Femur');await page.locator('.mat-mdc-option').filter({hasText:'Femur (left)'}).first().click();await page.waitForTimeout(650);
+ check(await page.evaluate(()=>{const c=ng.getComponent(document.querySelector('app-anatomy-viewer'));return c.currentPart==='bone-femurl'&&c.meshes.get('bone-femurl').visible;}),'Selecting a named structure focuses its individual 3D geometry');
+ await page.keyboard.press('Escape');await page.locator('.organ-inspector').waitFor({state:'detached'});
+ await page.evaluate(()=>{const app=ng.getComponent(document.querySelector('app-root'));app.toggleTest('b12');app.toggleTest('vitamin-d');});
+ await page.locator('.plan-button').click();await page.locator('.plan-list button').first().click();
+ await page.waitForTimeout(40);
+ check(await page.locator('.plan-item-leave').count()>0,'Removing a planned test has a physical blur/fade leave animation');
+ await page.waitForTimeout(350);await page.locator('.plan-list button').first().click();await page.waitForTimeout(40);
+ check(await page.locator('.plan-item-leave').count()>0,'Removing the final planned test also animates before the empty state');
+ await page.waitForTimeout(350);await page.locator('.dialog-close').click();await page.locator('.mat-mdc-dialog-container').waitFor({state:'detached'});
+ check(errors.length===0,'No runtime errors: '+JSON.stringify(errors));
+ await page.screenshot({path:'artifacts/final-overview-new.png'});await writeFile('artifacts/new-flow-checks.json',JSON.stringify({checks,errors},null,2));
+} catch(error){await page.screenshot({path:'artifacts/new-flow-failure.png'});console.log('BODY', (await page.locator('body').innerText()).slice(-1600));throw error;}
+finally{await browser.close();}

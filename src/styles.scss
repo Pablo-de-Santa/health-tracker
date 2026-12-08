@@ -1,0 +1,69 @@
+@use '@angular/material' as mat;
+@use 'uniflow-ui/styles' as uni;
+@use 'uniflow-ui/styles/geography';
+@include mat.core();
+$atlas-theme: mat.define-theme((color: (theme-type: dark, primary: mat.$azure-palette, tertiary: mat.$violet-palette), typography: (brand-family: 'Kumbh Sans, sans-serif', plain-family: 'Kumbh Sans, sans-serif'), density: (scale: 0)));
+@include mat.form-field-theme($atlas-theme);
+@include mat.input-theme($atlas-theme);
+@include mat.autocomplete-theme($atlas-theme);
+@include mat.option-theme($atlas-theme);
+@include mat.checkbox-theme($atlas-theme);
+@include mat.dialog-theme($atlas-theme);
+@include mat.tooltip-theme($atlas-theme);
+@include mat.button-theme($atlas-theme);
+@include mat.icon-theme($atlas-theme);
+@include mat.select-theme($atlas-theme);
+@include uni.tokens();
+@include uni.controls();
+
+:root {
+  color-scheme: dark;
+  --font-body: 'Inter', 'Segoe UI', sans-serif;
+  --font-display: 'Inter', 'Segoe UI', sans-serif;
+  --color-bg: #080a0f;
+  --color-surface: #11141e;
+  --color-surface-hover: #1d202d;
+  --color-surface-alt: #181d2d;
+  --color-card-bg: #111521;
+  --color-text-pale: #a8b0c7;
+  --color-muted: #9ba4bc;
+  --color-accent-bg-subtle: rgba(198,185,233,.1);
+  --control-ripple-color: rgba(210,186,255,.22);
+  --ripple-surface: rgba(210,186,255,.22);
+  --ripple-accent: rgba(210,186,255,.24);
+  --color-text: #eceef8;
+  --color-text-primary: #eceef8;
+  --color-text-secondary: #9ba4bc;
+  --color-text-muted: #818a9f;
+  --color-border: #303443;
+  --color-border-light: #303443;
+  --color-accent: #c8c0ee;
+  font-family: var(--font-body);
+  font-size: 16px;
+  background: #080a0f;
+  color: #eceef8;
+}
+* { box-sizing: border-box; }
+html { margin: 0; scroll-behavior: smooth; scrollbar-color: #303344 #080a0f; scrollbar-width: thin; }
+body { margin: 0; min-width: 320px; background: #080a0f; -webkit-font-smoothing: antialiased; }
+button, input, select { font: inherit; }
+button, a, input, select { -webkit-tap-highlight-color: transparent; }
+button { color: inherit; }
+button:not(:disabled), select { cursor: pointer; }
+button:disabled { opacity: 0.4; }
+button:focus-visible, a:focus-visible { outline: 2px solid #c4bce9; outline-offset: 5px; }
+button { touch-action: manipulation; }
+::selection { background: #514566; color: #fff; }
+.atlas-modal .mat-mdc-dialog-surface { background: transparent; padding: 0; border-radius: 20px; box-shadow: none; overflow: visible; }
+.atlas-modal-backdrop { background: #04050bc7; backdrop-filter: blur(12px); }
+button.uni-button[uniButton='custom'] { border: 1px solid var(--color-border-light); border-radius: 8px; }
+button[appPositionAwareHover], a[uniLink] { overflow: visible; border: 0 !important; text-decoration: none !important; }
+.position-aware-hover::after { opacity: .65; }
+html { scroll-snap-type: none; }
+html.snap-enabled { scroll-snap-type: y proximity; }
+.story-section { scroll-snap-align: none; scroll-snap-stop: normal; }
+.story-section.snap-near { scroll-snap-align: start; }
+.profile-form uni-input, .profile-form app-searchable-select { display: block; margin-top: 20px; }
+@media(prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
+
+html.cdk-global-scrollblock { scroll-behavior:auto !important; scroll-snap-type:none; }
