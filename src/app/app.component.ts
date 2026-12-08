@@ -2,18 +2,18 @@ import {
   ChangeDetectionStrategy, Component, computed, HostListener, inject, signal, TemplateRef, viewChild,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { AnatomyViewerComponent } from './anatomy-viewer.component';
-import { IconComponent } from './icon.component';
-import { LanguageDialogShellComponent } from './language-dialog-shell.component';
+import { AnatomyViewerComponent } from './anatomy/anatomy-viewer.component';
+import { IconComponent } from './shared/icon.component';
+import { LanguageDialogShellComponent } from './preferences/language-dialog-shell.component';
 import { MatDialog, MatDialogRef, MatDialogState } from '@angular/material/dialog';
 import { ContentTransitionComponent, PageTransitionDirective, SkeletonDirective, InputComponent, SearchableSelectComponent, UniButtonDirective, UniLinkDirective, PositionAwareHoverDirective } from 'uniflow-ui';
-import { anatomyParts as structureParts, chapterStructures } from './anatomy-catalog';
-import { RegionalPreferencesService } from './regional-preferences.service';
-import { type OverviewTest } from './overview-tests';
+import { anatomyParts as structureParts, chapterStructures } from './anatomy/anatomy-catalog';
+import { RegionalPreferencesService } from './preferences/regional-preferences.service';
+import { type OverviewTest } from './results/overview-tests';
 import {
   anatomySystems, availableTests, Biomarker, biomarkers, copy, formatValue, Language,
   resultPosition, referencePositions, resultsFor, statusFor, SystemId, systems, testDates, trendGeometry,
-} from './health-data';
+} from './results/health-data';
 
 type Overlay = 'language' | 'profile' | 'history' | 'plan' | 'credits' | 'anatomy' | null;
 type Profile = { name: string; age: number | null; sex: string; activity: string; body: 'male' | 'female'; tests: 'alex' | 'purchases'; heightCm: number | null; weightKg: number | null };

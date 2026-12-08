@@ -3,12 +3,12 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'meshoptimizer';
-import { anatomyParts, chapterStructures } from '../src/app/anatomy-catalog.ts';
+import { anatomyParts, chapterStructures } from '../../src/app/anatomy/anatomy-catalog.ts';
 
-const data = await readFile(new URL('../public/assets/anatomy/body.glb', import.meta.url));
+const data = await readFile(new URL('../../public/assets/anatomy/body.glb', import.meta.url));
 const { scene } = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(data.buffer.slice(data.byteOffset, data.byteOffset + data.byteLength), '');
 const meshes = new Map(); scene.traverse(object => { if (object.isMesh) meshes.set(object.name, object); });
-const expanded=JSON.parse(await readFile(new URL('../public/assets/anatomy/systems-manifest.json',import.meta.url),'utf8'));
+const expanded=JSON.parse(await readFile(new URL('../../public/assets/anatomy/systems-manifest.json',import.meta.url),'utf8'));
 const femaleReference = 'reference-female-';
 const skeletalMeshes = ['skeleton', 'skeleton-lod', femaleReference + 'skeleton', femaleReference + 'skeleton-lod'];
 

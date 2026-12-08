@@ -17,7 +17,7 @@ PREFIX = 'reference-female-'
 SOURCE = 'BoneHub Visible Human Female and Z-Anatomy'
 REVISION = 'c315569199186c94e72e4bc509cd0110eb3b78e6'
 BONEHUB = f'https://raw.githubusercontent.com/BoneHub/Educational-Atlas/{REVISION}/webpage/Mesh/02_Female'
-CACHE = Path('.cache/bonehub-female')
+CACHE = Path('.anatomy/sources/bonehub-female')
 ASSETS = Path('public/assets/anatomy')
 
 
@@ -220,8 +220,8 @@ def main():
     catalogue_path = ASSETS / 'systems-manifest.json'
     manifest = json.loads(path.read_text(encoding='utf8'))
     catalogue = json.loads(catalogue_path.read_text(encoding='utf8'))
-    core = AnatomyAsset(sys.argv[1] if len(sys.argv) > 1 else '.cache/body-fitted.glb')
-    details = AnatomyAsset('.cache/systems-uncompressed.glb')
+    core = AnatomyAsset(sys.argv[1] if len(sys.argv) > 1 else '.anatomy/build/body-fitted.glb')
+    details = AnatomyAsset('.anatomy/build/systems-uncompressed.glb')
     male = {name: details.mesh(name) for name in details.nodes if name.startswith('bone-')}
     frame, variants = registered_bones(male)
     high = trimesh.util.concatenate([with_budget(mesh, 4200) for mesh in frame.values()])
@@ -266,8 +266,8 @@ def main():
         copyright = asset.document['asset'].get('copyright', '')
         asset.document['asset']['copyright'] = copyright + attribution
     manifest['source'] = 'Z-Anatomy and BoneHub skeletal references; Human Reference Atlas organs and adapted mannequin surfaces; BodyParts3D aorta'
-    core.save('.cache/body-references.glb')
-    details.save('.cache/systems-references.glb')
+    core.save('.anatomy/build/body-references.glb')
+    details.save('.anatomy/build/systems-references.glb')
     path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding='utf8')
     catalogue_path.write_text(json.dumps(catalogue, ensure_ascii=False, indent=2), encoding='utf8')
 

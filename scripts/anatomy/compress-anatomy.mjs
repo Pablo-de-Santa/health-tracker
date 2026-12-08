@@ -3,7 +3,7 @@ import { MeshoptEncoder, MeshoptDecoder, MeshoptSimplifier } from 'meshoptimizer
 import { isClosedSurface, splitSurfaceFans } from './body-surface.mjs';
 
 await Promise.all([MeshoptEncoder.ready, MeshoptDecoder.ready, MeshoptSimplifier.ready]);
-const source = await readFile(process.argv[2] ?? new URL('../.cache/body-uncompressed.glb', import.meta.url));
+const source = await readFile(process.argv[2] ?? new URL('../../.anatomy/build/body-uncompressed.glb', import.meta.url));
 const jsonLength = source.readUInt32LE(12);
 const document = JSON.parse(source.subarray(20, 20 + jsonLength).toString());
 const binary = source.subarray(28 + jsonLength);
@@ -115,5 +115,5 @@ const result = Buffer.alloc(28 + json.length + data.length);
 result.writeUInt32LE(0x46546c67, 0); result.writeUInt32LE(2, 4); result.writeUInt32LE(result.length, 8);
 result.writeUInt32LE(json.length, 12); result.writeUInt32LE(0x4e4f534a, 16); json.copy(result, 20);
 result.writeUInt32LE(data.length, 20 + json.length); result.writeUInt32LE(0x004e4942, 24 + json.length); data.copy(result, 28 + json.length);
-await writeFile(process.argv[3] ?? new URL('../public/assets/anatomy/body.glb', import.meta.url), result);
+await writeFile(process.argv[3] ?? new URL('../../public/assets/anatomy/body.glb', import.meta.url), result);
 console.log(`Anatomy: ${(source.length / 1e6).toFixed(2)} MB → ${(result.length / 1e6).toFixed(2)} MB; all compressed streams verified.`);

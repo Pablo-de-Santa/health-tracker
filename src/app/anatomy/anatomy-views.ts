@@ -1,4 +1,4 @@
-import type { SystemId } from './health-data';
+import type { SystemId } from '../results/health-data';
 
 const systemAngles: Partial<Record<SystemId, number>> = {
   cardio: -8, metabolic: -18, hydration: 166, neural: 20, digestive: -12, endocrine: 12,

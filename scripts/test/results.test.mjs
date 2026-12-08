@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { overviewPages, routeTestConnectors } from '../src/app/overview-tests.ts';
+import { overviewPages, routeTestConnectors } from '../../src/app/results/overview-tests.ts';
 
 test('the six overview positions prioritize purchases and rotate the remaining slots', () => {
   const tests = Array.from({ length: 12 }, (_, i) => ({ system: String(i), owned: false }));
@@ -32,7 +32,7 @@ test('connectors preserve their vertical order on each side, including tied anch
     assert.ok(side.every((route, index) => !index || route.y > side[index - 1].y));
   }
 });
-import { anatomySystems, biomarkers, resultsFor, statusFor, resultPosition, referencePositions, trendGeometry, formatValue } from '../src/app/health-data.ts';
+import { anatomySystems, biomarkers, resultsFor, statusFor, resultPosition, referencePositions, trendGeometry, formatValue } from '../../src/app/results/health-data.ts';
 
 const marker = id => biomarkers.find(result => result.id === id);
 test('upper-limit references exclude the threshold; interval references include endpoints', () => {

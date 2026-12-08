@@ -1,6 +1,6 @@
 """Prepare the official BodyParts3D meshes as a small, selectable glTF asset.
 
-Input files in .cache/ come from the LSDB BodyParts3D archive (CC BY 4.0).
+Input files in .anatomy/sources/ come from the LSDB BodyParts3D archive (CC BY 4.0).
 The conversion keeps the original organ topology and converts Z-up millimetres
 to Y-up metres. Bounded-error mesh simplification happens in the Node pipeline.
 No third-party Python packages are required.
@@ -13,14 +13,16 @@ import struct
 import zipfile
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-CACHE = ROOT / '.cache'
+ROOT = Path(__file__).resolve().parents[2]
+SOURCE = ROOT / '.anatomy/sources'
+BUILD = ROOT / '.anatomy/build'
+BUILD.mkdir(parents=True, exist_ok=True)
 OUT = ROOT / 'public/assets/anatomy'
 OUT.mkdir(parents=True, exist_ok=True)
-archive = zipfile.ZipFile(CACHE / 'bodyparts3d.zip')
+archive = zipfile.ZipFile(SOURCE / 'bodyparts3d.zip')
 files = {Path(n).stem: n for n in archive.namelist() if n.endswith('.obj')}
 elements = collections.defaultdict(set)
-with (CACHE / 'elements.tsv').open(encoding='utf-8-sig') as source:
+with (SOURCE / 'elements.tsv').open(encoding='utf-8-sig') as source:
     for row in csv.DictReader(source, delimiter='\t'):
         elements[row['name']].add(row['element file id'])
 
@@ -129,7 +131,7 @@ json_bytes = json.dumps(gltf, separators=(',', ':')).encode()
 json_bytes += b' ' * (-len(json_bytes) % 4)
 binary += b'\x00' * (-len(binary) % 4)
 length = 12 + 8 + len(json_bytes) + 8 + len(binary)
-with (CACHE / 'body-uncompressed.glb').open('wb') as destination:
+with (BUILD / 'body-uncompressed.glb').open('wb') as destination:
     destination.write(struct.pack('<III', 0x46546C67, 2, length))
     destination.write(struct.pack('<II', len(json_bytes), 0x4E4F534A))
     destination.write(json_bytes)

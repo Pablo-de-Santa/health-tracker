@@ -8,9 +8,9 @@
     "start": "ng serve --host 127.0.0.1 --port 4300",
     "build": "ng build",
     "typecheck": "tsc -p tsconfig.app.json --noEmit",
-    "test": "node --test scripts/results.test.mjs scripts/camera.test.mjs scripts/geometry.test.mjs",
-    "check:browser": "node scripts/check-browser.mjs",
-    "assets:anatomy": "node scripts/build-anatomy.mjs"
+    "test": "node --test scripts/test/results.test.mjs scripts/test/camera.test.mjs scripts/test/geometry.test.mjs",
+    "check:browser": "node scripts/browser/check-browser.mjs",
+    "assets:anatomy": "node scripts/anatomy/build-anatomy.mjs"
   },
   "dependencies": {
     "@angular/animations": "22.2.0",

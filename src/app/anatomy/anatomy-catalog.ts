@@ -1,4 +1,4 @@
-import type { Language, SystemId } from './health-data';
+import type { Language, SystemId } from '../results/health-data';
 export type AnatomyPart = { id: string; label: Record<Language,string> };
 const part = (id:string,en:string,fr=en):AnatomyPart => ({ id,label:{en,fr} });
 export const anatomyParts: Record<SystemId, readonly AnatomyPart[]> = {

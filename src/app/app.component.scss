@@ -248,8 +248,14 @@ h2 { font-family: var(--font-display); font-weight: 400; font-size: clamp(2.5rem
 @media (max-width: 480px) {
   .site-header { padding-inline: 4%; }
   .header-left { gap: 7px; }
-  .reader-link.uni-button { width: 34px; padding: 6px; }
-  .reader-label { display: none; }
+  .reader-link.uni-button { padding: 6px 7px; }
+  .reader-link app-icon { display: none; }
+  .reader-label { margin: 0; }
+}
+@media (max-width: 400px) {
+  .site-header { padding-inline: 3.25%; }
+  .brand-mark { display: none; }
+  .reader-link.uni-button { font-size: .69rem; }
 }
 
 :host { --inspector-left: 6.5%; --inspector-width: 345px; }

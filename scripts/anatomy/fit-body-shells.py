@@ -113,7 +113,7 @@ def signed_distance(mask):
 def hand_surface():
     # BodyParts3D skin shares the provenance and relaxed hand pose of the
     # Z-Anatomy skeleton. Use only its distal hands and wrists.
-    with zipfile.ZipFile('.cache/bodyparts3d.zip') as archive:
+    with zipfile.ZipFile('.anatomy/sources/bodyparts3d.zip') as archive:
         entry = next(name for name in archive.namelist() if name.endswith('/FJ2810.obj'))
         mesh = trimesh.load(io.BytesIO(archive.read(entry)), file_type='obj', process=False)
     points = (mesh.vertices - mesh.bounds.mean(axis=0)) * (1.8 / mesh.extents[2])
@@ -195,7 +195,7 @@ MALE_SHELL_TRANSFORMATION = SHELL_TRANSFORMATION + ' The male chest uses a broad
 
 
 def main():
-    asset = AnatomyAsset('.cache/body-uncompressed.glb')
+    asset = AnatomyAsset('.anatomy/build/body-uncompressed.glb')
     solid = np.zeros(SHAPE, bool)
     for name in ('skeleton', 'skeleton-joints', 'brain', 'spinal-cord', 'heart', 'left-ventricle',
                  'right-ventricle', 'liver', 'pancreas', 'left-kidney', 'right-kidney', 'left-lung', 'right-lung'):
@@ -220,7 +220,7 @@ def main():
         asset.replace(name + '-lod', low, manifest['parts'][name + '-lod'])
         part['transformation'] = SHELL_TRANSFORMATION
         print(sex, len(shell.faces), 'triangles; closed fitted shell', flush=True)
-    asset.save('.cache/body-fitted.glb')
+    asset.save('.anatomy/build/body-fitted.glb')
     manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding='utf-8')
 
 

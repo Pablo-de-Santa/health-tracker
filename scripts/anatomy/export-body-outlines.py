@@ -4,7 +4,7 @@ import numpy as np
 from skimage.draw import polygon
 from skimage.measure import find_contours, approximate_polygon
 for sex in ['male','female']:
-    mesh=json.loads(Path(f'.cache/outline-{sex}.json').read_text())
+    mesh=json.loads(Path(f'.anatomy/build/outline-{sex}.json').read_text())
     vertices=np.array(mesh['positions']).reshape(-1,3)
     faces=np.array(mesh['indices']).reshape(-1,3)
     silhouette=np.zeros((600,240),dtype=bool)

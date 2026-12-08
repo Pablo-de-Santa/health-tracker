@@ -46,7 +46,7 @@ function geometry(object,system,fromGlb=false){
 const aggregates=new Map();const collect=(name,system,g,label,detail=false)=>{if(!aggregates.has(name))aggregates.set(name,{system,label,detail,items:[]});aggregates.get(name).items.push(g);};
 let scale=0,cy=0;
 for(const file of ['SkeletalSystem100','MuscularSystem100','NervousSystem100','LymphoidOrgans100','CardioVascular41','VisceralSystem100']){
- const b=await readFile(`.cache/${file}.fbx`),scene=new FBXLoader().parse(b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength),'');scene.updateMatrixWorld(true);const selected=[];
+ const b=await readFile(`.anatomy/sources/${file}.fbx`),scene=new FBXLoader().parse(b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength),'');scene.updateMatrixWorld(true);const selected=[];
  scene.traverse(o=>{if(!o.isMesh)return;const names=(Array.isArray(o.material)?o.material:[o.material]).map(m=>m.name);let group;
   if(file==='SkeletalSystem100'&&names.some(n=>/^(Bone|Teeth|Dentine|Suture)/i.test(n))&&!/labyrinth|cochlea|vestibul|semicircular|inner_ear/i.test(o.name))group=['skeletal','bone'];
   if(file==='MuscularSystem100'&&names.some(n=>!/DEFAULT|Articular|Bursa|Cartilage/i.test(n)))group=['muscular','muscles'];
@@ -77,9 +77,9 @@ for(const file of ['SkeletalSystem100','MuscularSystem100','NervousSystem100','L
 }
 for(const [file,system,name]of[
  ['VH_M_Small_Intestine','digestive','small-intestine'],['SBU_M_Intestine_Large','digestive','large-intestine'],['VH_M_Spleen','lymphatic','spleen'],['VH_M_Thymus','lymphatic','thymus'],['VH_M_Urinary_Bladder','urinary','bladder'],['VH_M_Prostate','male-reproductive','prostate'],['VH_F_Uterus','female-reproductive','uterus'],['VH_F_Ovary_L','female-reproductive','left-ovary'],['VH_F_Ovary_R','female-reproductive','right-ovary'],['VH_F_Fallopian_Tube_L','female-reproductive','left-fallopian-tube'],['VH_F_Fallopian_Tube_R','female-reproductive','right-fallopian-tube']]){
- const b=await readFile(`.cache/${file}.glb`);const scene=(await new GLTFLoader().parseAsync(b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength),'')).scene;scene.updateMatrixWorld(true);
+ const b=await readFile(`.anatomy/sources/${file}.glb`);const scene=(await new GLTFLoader().parseAsync(b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength),'')).scene;scene.updateMatrixWorld(true);
  scene.traverse(o=>{if(!o.isMesh)return;const g=geometry(o,system,true);const p=new Float32Array(g.getAttribute('position').array),ix=reduce(p,new Uint32Array(g.index.array),6000,.0005);collect(name,system,{p,ix,colors:g.getAttribute('color').array},name);g.dispose();});
 }
 for(const[name,{system,label,detail,items}]of aggregates){let{p,ix,colors}=merge(items);ix=reduce(p,ix,name==='muscles'?130000:name==='peripheral-nerves'?65000:35000,.00055);emit(name,system,p,ix,label,detail,false,colors);}
 doc.buffers.push({byteLength:offset});let j=Buffer.from(JSON.stringify(doc));j=Buffer.concat([j,Buffer.alloc((4-j.length%4)%4,32)]);const bin=Buffer.concat(chunks),out=Buffer.alloc(28+j.length+bin.length);out.writeUInt32LE(0x46546c67,0);out.writeUInt32LE(2,4);out.writeUInt32LE(out.length,8);out.writeUInt32LE(j.length,12);out.writeUInt32LE(0x4e4f534a,16);j.copy(out,20);out.writeUInt32LE(bin.length,20+j.length);out.writeUInt32LE(0x004e4942,24+j.length);bin.copy(out,28+j.length);
-await writeFile('.cache/systems-uncompressed.glb',out);await writeFile('public/assets/anatomy/systems-manifest.json',JSON.stringify({source:'Z-Anatomy and HRA / HuBMAP',parts},null,2));console.log(Object.keys(parts).length,'selectable structures;',Math.round(out.length/1e6),'MB before compression');
+await writeFile('.anatomy/build/systems-uncompressed.glb',out);await writeFile('public/assets/anatomy/systems-manifest.json',JSON.stringify({source:'Z-Anatomy and HRA / HuBMAP',parts},null,2));console.log(Object.keys(parts).length,'selectable structures;',Math.round(out.length/1e6),'MB before compression');

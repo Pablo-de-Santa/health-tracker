@@ -8,9 +8,9 @@ import { ProjectMotionDirective } from 'uniflow-ui/motion';
 import { anatomyConnectorMotion, connectorRetractDuration } from './connector-motion';
 import { anatomyParts, primaryPart } from './anatomy-catalog';
 import { anatomyYaw } from './anatomy-views';
-import { Language, SystemId, systems, copy } from './health-data';
-import { OverviewTest, overviewCapacity, overviewPages, routeTestConnectors } from './overview-tests';
-import { IconComponent } from './icon.component';
+import { Language, SystemId, systems, copy } from '../results/health-data';
+import { OverviewTest, overviewCapacity, overviewPages, routeTestConnectors } from '../results/overview-tests';
+import { IconComponent } from '../shared/icon.component';
 import { createBodyLighting } from './body-lighting';
 import { CameraView, CameraStop, OrbitPose, ViewportRegion, cameraFromOrbit, sampleOrbit, advanceScroll, blendOrbit, fitOrbit, holdChapterPoses } from './camera-motion';
 

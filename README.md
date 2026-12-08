@@ -2,6 +2,8 @@
 
 Angular proof of concept for a clean, anatomy-first wellness dashboard. The opening screen puts sample results on a rotatable human model. Native scrolling drives GSAP camera transitions through cardiovascular, metabolic and electrolyte chapters.
 
+[Open Health Tracker](https://pablo-de-santa.github.io/health-tracker/)
+
 ## Run locally
 
 Requires Node 24.15+ or Node 26+ and npm.
@@ -21,7 +23,7 @@ Pushes to `main` build and publish the app with [the Pages workflow](.github/wor
 
 - Click an organ or its label to focus its anatomy and inspect the available results.
 - Open Explore anatomy for all twelve major body systems. Search named bones, muscles, nerves and vessels, or select an organ to focus its geometry. Reproductive systems contain internal anatomy without linked tests.
-- Open the Reader POC from the header to view the reader experience in a new tab.
+- Select **Buy Reader** in the header to open the Bio Stream reader site in a new tab.
 - Scroll to move between results; use the small chapter controls for direct navigation.
 - At scroll position zero, drag on either axis up to 180 degrees in each direction. On touch screens, enable Rotate in 3D for vertical manipulation; ordinary swipes scroll the page. Scrolling returns the model to its front orientation and disables dragging below the first pixel.
 - Select a previous check-in to change the sample measurements.
@@ -47,14 +49,13 @@ Biomarkers map to one or more body systems. Anatomical highlighting communicates
 
 ## Source layout
 
-- `src/app/anatomy-viewer.component.ts`: Three.js lifecycle, organ picking, display LODs, body rotation and camera narrative.
-- `src/app/camera-motion.ts`: orbit sampling and refresh-rate-independent scroll smoothing.
-- `src/app/connector-motion.ts`: UniFlow motion lifecycle and normalized pipe drawing.
-- `src/app/app.component.*`: dashboard, result chapters, inspectors, history, profile and test plan.
-- `src/app/health-data.ts`: typed sample measurements, system mappings, reference boundaries and English/French content.
-- `src/app/language-picker.component.ts`: published `uniflow-ui/geography` integration; the library is not modified.
-- `public/assets/anatomy/`: compressed selectable GLB, anatomical manifest and attribution.
-- `scripts/`: asset preparation, compression, domain tests and browser verification.
+- `src/app/app.component.*` wires together the dashboard, result chapters, and dialogs.
+- `src/app/anatomy/` contains the Three.js viewer, structure catalogue, camera, lighting, and connector motion.
+- `src/app/results/` contains sample results, anatomy mappings, thresholds, and result labels.
+- `src/app/preferences/` contains language and region preferences and the UniFlow globe picker.
+- `src/app/shared/` contains components used across features.
+- `public/assets/anatomy/` contains the ready-to-use models, loading outlines, manifests, and credits.
+- `scripts/anatomy/`, `scripts/test/`, and `scripts/browser/` contain the asset build, automated tests, and browser checks respectively.
 
 ## Checks
 
@@ -70,7 +71,7 @@ With the development server running:
 npm run check:browser
 ```
 
-The browser checks use installed Chrome on Windows. Set `CHROME_BIN` to another Chrome executable or `ATLAS_URL` to another preview origin. Screenshots and check results are written to ignored `artifacts/`. Checks cover organ/substructure selection, scroll focus, historical values, unmeasured states, test planning, fullscreen language switching, shared effects, profile persistence, responsive layouts, reduced motion, touch scrolling and WebGL fallback. `node scripts/review-motion.mjs` uses the development build to verify the stationary rotation center, connector redraw and body surfaces. `node scripts/measure-performance.mjs` measures actual WebGL draws during scroll, and idle rendering, against the production preview at port 4301.
+The browser checks use installed Chrome on Windows. Set `CHROME_BIN` to another Chrome executable or `ATLAS_URL` to another preview origin. Screenshots and check results are written to ignored `artifacts/`. Checks cover organ/substructure selection, scroll focus, historical values, unmeasured states, test planning, fullscreen language switching, shared effects, profile persistence, responsive layouts, reduced motion, touch scrolling and WebGL fallback. `node scripts/browser/review-motion.mjs` uses the development build to verify the stationary rotation center, connector redraw and body surfaces. `node scripts/browser/measure-performance.mjs` measures actual WebGL draws during scroll, and idle rendering, against the production preview at port 4301.
 
 The production output is `dist/health-atlas/browser/` and can be served by a static web server. No external API or imagery service is required at runtime.
 
@@ -80,16 +81,16 @@ Detailed organs and adapted outer surfaces come from the [Human Reference Atlas 
 
 The approximately 7 MB overview asset includes both skeletal references for an immediate switch after loading. The approximately 15.6 MB expanded atlas is requested only when needed. Its manifest provides over 1,800 named selectable structures. The initial JavaScript and CSS bundle is approximately 1.56 MB raw or 343 kB estimated transfer.
 
-To regenerate, place these official downloads in `.cache/`:
+To regenerate, place these official downloads in `.anatomy/sources/`:
 
 - `https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/partof_BP3D_4.0_obj_99.zip` as `bodyparts3d.zip`
 - `https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/partof_parts_list_e.txt` as `parts.tsv`
 - `https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/partof_element_parts.txt` as `elements.tsv`
 
 - From [Z-Anatomy's Unity models](https://github.com/Z-Anatomy/Unity-app_Z-Anatomy/tree/PC-Version/Z-Anatomy%20PC/Assets/Models/1.0%20Models): `SkeletalSystem100.fbx`, `Joints100.fbx`, `MuscularSystem100.fbx`, `NervousSystem100.fbx`, `LymphoidOrgans100.fbx`, `CardioVascular41.fbx`, `VisceralSystem100.fbx`.
-- From [HRA v1.2 models](https://github.com/hubmapconsortium/ccf-releases/tree/main/v1.2/models): `VH_M_Heart.glb`, `VH_M_Kidney_L.glb`, `VH_M_Kidney_R.glb`, `VH_M_Liver.glb`, `VH_M_Lung.glb`, `VH_M_Pancreas.glb`, `Allen_M_Brain.glb`, `VH_M_Spinal_Cord.glb`, `VH_M_Skin.glb`, `VH_F_Skin.glb`, plus the digestive, lymphatic, urinary and internal reproductive HRA files listed in `CREDITS.txt` and `scripts/prepare-systems.mjs`.
+- From [HRA v1.2 models](https://github.com/hubmapconsortium/ccf-releases/tree/main/v1.2/models): `VH_M_Heart.glb`, `VH_M_Kidney_L.glb`, `VH_M_Kidney_R.glb`, `VH_M_Liver.glb`, `VH_M_Lung.glb`, `VH_M_Pancreas.glb`, `Allen_M_Brain.glb`, `VH_M_Spinal_Cord.glb`, `VH_M_Skin.glb`, `VH_F_Skin.glb`, plus the digestive, lymphatic, urinary and internal reproductive HRA files listed in `CREDITS.txt` and `scripts/anatomy/prepare-systems.mjs`.
 
-For the optional asset build, create `.cache/anatomy-env` with `python -m venv .cache/anatomy-env`, then install `numpy scipy scikit-image trimesh fast-simplification` with that environment's Python/pip. Run `npm run assets:anatomy`. The build downloads the pinned BoneHub meshes missing from `.cache/bonehub-female`. It registers the bone surfaces and their skin references, preserves named structures and creates display LODs. Compression verifies triangle winding and limits added position error to 0.1 mm.
+For the optional asset build, create `.anatomy/venv` with `python -m venv .anatomy/venv`, then use the environment's Python to run `python -m pip install numpy scipy scikit-image trimesh fast-simplification`. Run `npm run assets:anatomy`. It downloads missing pinned BoneHub meshes to `.anatomy/sources/bonehub-female/` and writes intermediate files to `.anatomy/build/`. Compression verifies triangle winding and limits added position error to 0.1 mm.
 
 ## Future reader integration
 
@@ -97,6 +98,6 @@ Keep reader acquisition separate from presentation. Replace the sample result co
 
 The reader process experience can become a separate `/reader` route, reusing the reader web kit's Three.js/GSAP approach. Authentication and test ordering can be added behind the existing profile and test-plan entry points once their APIs are defined.
 
-Additional checks: `node scripts/check-new-flow.mjs` covers all twelve systems, named structure selection, two-axis rotation, scrolling locks, gentle snapping, reload position, dialog preservation and plan-row animations. `node scripts/check-loading.mjs` checks delayed asset/chunk loading and smooth skeleton handoffs. `ATLAS_FULL_ATLAS=1` enables expanded-atlas coverage in the scroll benchmark.
+Additional checks include `node scripts/browser/check-new-flow.mjs` for all twelve systems, structure selection, rotation, snapping, reload position, and dialog animations. `node scripts/browser/check-loading.mjs` checks delayed asset loading and skeleton handoffs. Set `ATLAS_FULL_ATLAS=1` for expanded-atlas coverage in the scroll benchmark.
 
-`node scripts/check-rotation-and-handoff.mjs` verifies silhouette framing against the delivered mesh, both 180-degree limits, underline withdrawal/return, and vertical touch rotation.
+`node scripts/browser/check-rotation-and-handoff.mjs` verifies silhouette framing against the delivered mesh, both 180-degree limits, underline withdrawal/return, and vertical touch rotation.

@@ -8,7 +8,7 @@ import { removeBridgeFaces, repairSmallHoles, splitSurfaceFans, isClosedSurface 
 import { withTissueColors } from './tissue-colors.mjs';
 
 await MeshoptSimplifier.ready;
-const source = await readFile('.cache/body-uncompressed.glb');
+const source = await readFile('.anatomy/build/body-uncompressed.glb');
 const jsonLength = source.readUInt32LE(12);
 const input = JSON.parse(source.subarray(20, 20 + jsonLength).toString());
 const binary = source.subarray(28 + jsonLength);
@@ -73,7 +73,7 @@ for (const [file, system, base] of [
   ['VH_M_Lung', 'respiratory', 'lung'], ['VH_M_Pancreas', 'metabolic', 'pancreas'],
   ['Allen_M_Brain', 'neural', 'brain'], ['VH_M_Spinal_Cord', 'neural', 'spinal-cord'],
 ]) {
-  const data = await readFile(`.cache/${file}.glb`);
+  const data = await readFile(`.anatomy/sources/${file}.glb`);
   const group = (await new GLTFLoader().parseAsync(data.buffer.slice(data.byteOffset, data.byteOffset + data.byteLength), '')).scene;
   group.updateMatrixWorld(true);
   const groups = new Map();
@@ -119,7 +119,7 @@ for (const [file, system, base] of [
 
 const loaded = [];
 for (const file of ['SkeletalSystem100', 'Joints100']) {
-  const data = await readFile(`.cache/${file}.fbx`);
+  const data = await readFile(`.anatomy/sources/${file}.fbx`);
   const group = new FBXLoader().parse(data.buffer.slice(data.byteOffset, data.byteOffset + data.byteLength), '');
   group.updateMatrixWorld(true);
   const meshes = [];
@@ -172,7 +172,7 @@ for (const collection of loaded) {
 }
 
 for (const sex of ['male', 'female']) {
-  const data = JSON.parse(await readFile(`.cache/mannequin-${sex}.json`, 'utf8'));
+  const data = JSON.parse(await readFile(`.anatomy/build/mannequin-${sex}.json`, 'utf8'));
   let positions = new Float32Array(data.positions), indices = new Uint32Array(data.indices);
   for(const target of [26000,40000,65000,100000,indices.length/3]){
     const prepared=splitSurfaceFans(positions,simplify(positions,indices,target,0.0015));
@@ -191,5 +191,5 @@ const glb = Buffer.alloc(28 + json.length + body.length);
 glb.writeUInt32LE(0x46546c67, 0); glb.writeUInt32LE(2, 4); glb.writeUInt32LE(glb.length, 8);
 glb.writeUInt32LE(json.length, 12); glb.writeUInt32LE(0x4e4f534a, 16); json.copy(glb, 20);
 glb.writeUInt32LE(body.length, 20 + json.length); glb.writeUInt32LE(0x004e4942, 24 + json.length); body.copy(glb, 28 + json.length);
-await writeFile('.cache/body-uncompressed.glb', glb);
+await writeFile('.anatomy/build/body-uncompressed.glb', glb);
 await writeFile('public/assets/anatomy/manifest.json', JSON.stringify(manifest, null, 2));

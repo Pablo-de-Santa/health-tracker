@@ -1,8 +1,10 @@
 /node_modules/
 /.angular/
 /.cache/
+/.anatomy/
 /dist/
 /out-tsc/
 /artifacts/
 /.npm-cache/
 *.log
+__pycache__/

@@ -2,7 +2,7 @@ import { chromium } from 'playwright';
 import { mkdir, writeFile } from 'node:fs/promises';
 
 const origin = process.env.ATLAS_URL ?? 'http://127.0.0.1:4300';
-const out = new URL('../artifacts/', import.meta.url);
+const out = new URL('../../artifacts/', import.meta.url);
 await mkdir(out, { recursive: true });
 const browser = await chromium.launch({
   executablePath: process.env.CHROME_BIN ?? 'C:/Program Files/Google/Chrome/Application/chrome.exe',
@@ -22,7 +22,8 @@ try {
   await page.waitForTimeout(900);
   check(await page.locator('.organ-label:visible').count() === 6, 'Six model-anchored result labels load');
   check(await page.locator('body').evaluate(body => body.scrollWidth <= innerWidth), 'Desktop fits the viewport');
-  const reader = page.getByRole('link', { name: 'Open Reader POC in a new tab' });
+  const reader = page.getByRole('link', { name: 'Buy Reader (opens in a new tab)' });
+  check(await reader.innerText() === 'Buy Reader', 'The header link is labeled Buy Reader');
   check(await reader.evaluate(link => getComputedStyle(link).animationName.includes('reader-pulse')), 'The reader link pulses');
   const readerUrl = 'https://tech.dev.bio-stream.ca/';
   await page.context().route(readerUrl, route => route.fulfill({ status: 200, body: 'Reader POC' }));
@@ -137,7 +138,8 @@ try {
     check(await page.locator('.reader-link').evaluate(link => {
       const reader = link.getBoundingClientRect();
       const actions = document.querySelector('.header-actions').getBoundingClientRect();
-      return reader.width > 0 && reader.right <= actions.left && actions.right <= innerWidth;
+      const label = link.querySelector('.reader-label').getBoundingClientRect();
+      return label.width > 0 && reader.right <= actions.left && actions.right <= innerWidth;
     }), `Reader link fits the ${width}px header`);
     await screenshot(`mobile-${width}-overview`);
     await page.locator('.chapter-navigation button').nth(1).click();

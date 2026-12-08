@@ -2,7 +2,7 @@ import { afterNextRender, ChangeDetectionStrategy, Component, computed, DestroyR
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { CheckboxComponent, ExpandablePanelComponent, PageTransitionDirective, SearchableSelectComponent, UniButtonDirective, UiMotionService } from 'uniflow-ui';
 import { AmbientSpaceComponent, CountryGlobeComponent, defaultEarthPickerLabels, earthAssets, EarthPickerLabels, FlagChoiceComponent, ImmersivePickerComponent, SelectionPromptComponent } from 'uniflow-ui/geography';
-import { Language } from './health-data';
+import { Language } from '../results/health-data';
 import { pickerCopy } from './picker-copy';
 import { RegionalPreferencesService, supportedRegions } from './regional-preferences.service';
 

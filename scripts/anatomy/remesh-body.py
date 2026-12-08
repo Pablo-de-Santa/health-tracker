@@ -1,6 +1,6 @@
 """Prepare closed, neutral mannequin surfaces from the CC BY 4.0 HRA skins.
 
-Run with .cache/anatomy-env/Scripts/python.exe scripts/remesh-body.py.
+Run with .anatomy/venv/Scripts/python.exe scripts/anatomy/remesh-body.py.
 Only the display skin is voxel-remeshed; organs and bones retain their source surfaces.
 """
 import json
@@ -9,8 +9,7 @@ from pathlib import Path
 import numpy as np
 import trimesh
 from scipy import ndimage
-from skimage.measure import marching_cubes, find_contours, approximate_polygon
-from skimage.draw import polygon
+from skimage.measure import marching_cubes
 
 
 def smooth(value):
@@ -21,7 +20,7 @@ def smooth(value):
 for sex, source in [('male', 'VH_M_Skin'), ('female', 'VH_F_Skin')]:
     if len(sys.argv) > 1 and sex not in sys.argv[1:]:
         continue
-    mesh = trimesh.load(f'.cache/{source}.glb', force='scene').to_geometry()
+    mesh = trimesh.load(f'.anatomy/sources/{source}.glb', force='scene').to_geometry()
     # glTF duplicates vertices at normal/UV seams. Weld before topology processing.
     mesh.merge_vertices(merge_tex=True, merge_norm=True, digits_vertex=6)
     v = mesh.vertices.copy()
@@ -94,17 +93,6 @@ for sex, source in [('male', 'VH_M_Skin'), ('female', 'VH_F_Skin')]:
         print(sex, 'preserving closed remesh because decimation altered topology', flush=True)
         result = original
     assert result.is_watertight, f'{sex} mannequin surface must be closed'
-    target = Path(f'.cache/mannequin-{sex}.json')
+    target = Path(f'.anatomy/build/mannequin-{sex}.json')
     target.write_text(json.dumps({'positions': result.vertices.reshape(-1).tolist(), 'indices': result.faces.reshape(-1).tolist()}))
-    if sex == 'male':
-        points = np.column_stack((300 - result.vertices[:, 1] * 330, 120 + result.vertices[:, 0] * 330))
-        silhouette = np.zeros((600, 240), dtype=bool)
-        for face in result.faces:
-            rows, columns = polygon(points[face, 0], points[face, 1], silhouette.shape)
-            silhouette[rows, columns] = True
-        paths = []
-        for contour in find_contours(silhouette, .5):
-            contour = approximate_polygon(contour, tolerance=.65)
-            paths.append('M' + ' L'.join(f'{x:.1f},{y:.1f}' for y, x in contour) + ' Z')
-        Path('public/assets/anatomy/loading-silhouette.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 600"><path fill="white" fill-rule="evenodd" d="' + ' '.join(paths) + '"/></svg>')
     print(sex, len(result.faces), 'faces; closed:', result.is_watertight, flush=True)

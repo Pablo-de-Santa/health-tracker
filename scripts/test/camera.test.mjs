@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { PerspectiveCamera, Vector3 } from 'three';
-import { cameraFromOrbit, fitOrbit, sampleCamera, cameraBlend, advanceScroll, holdChapterPoses, blendOrbit } from '../src/app/camera-motion.ts';
-import { anatomyYaw } from '../src/app/anatomy-views.ts';
+import { cameraFromOrbit, fitOrbit, sampleCamera, cameraBlend, advanceScroll, holdChapterPoses, blendOrbit } from '../../src/app/anatomy/camera-motion.ts';
+import { anatomyYaw } from '../../src/app/anatomy/anatomy-views.ts';
 
 const poses = [0, Math.PI, Math.PI * 2].map(yaw => ({ yaw, radius: 1.45, height: 0.03, tx: 0, ty: 0.3, tz: 0 }));
 const stops = poses.map((pose, index) => ({ pose, scroll: index * 1000 }));
